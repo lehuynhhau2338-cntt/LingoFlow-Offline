@@ -267,6 +267,56 @@ button { cursor: pointer; border: none; background: none; }
 .tag-red { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
 .tag-blue { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
 
+/* Level & Topic Classification */
+.lvl-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; letter-spacing: 0.3px; display: inline-flex; align-items: center; }
+.lvl-A1 { background: var(--success-soft); color: var(--success); }
+.lvl-A2 { background: var(--cyan-soft); color: var(--cyan); }
+.lvl-B1 { background: var(--primary-soft); color: var(--primary); }
+.lvl-B2 { background: var(--purple-soft); color: var(--purple); }
+.lvl-C1 { background: var(--warn-soft); color: var(--warn); }
+.lvl-C2 { background: var(--danger-soft); color: var(--danger); }
+.lvl-NONE { background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border); }
+
+.level-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.level-chip {
+  padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text-sub);
+  transition: all 0.15s; white-space: nowrap;
+}
+.level-chip:hover { border-color: var(--primary); color: var(--text); }
+.level-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.level-chip.chip-A1.active { background: var(--success); border-color: var(--success); color: #052e16; }
+.level-chip.chip-A2.active { background: var(--cyan); border-color: var(--cyan); color: #083344; }
+.level-chip.chip-B1.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.level-chip.chip-B2.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+.level-chip.chip-C1.active { background: var(--warn); border-color: var(--warn); color: #451a03; }
+.level-chip.chip-C2.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.focus-bar {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px 14px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.focus-bar .select-field { padding: 8px 10px; font-size: 13px; max-width: 100%; }
+
+.topic-group {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; margin-bottom: 10px;
+}
+.topic-head {
+  padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; transition: background 0.15s; flex-wrap: wrap;
+}
+.topic-head:hover { background: var(--bg-card-hover); }
+.topic-head-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px; flex-wrap: wrap; }
+.topic-title { font-size: 15px; font-weight: 800; color: var(--text); }
+.topic-meta { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+.topic-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.topic-chev { font-size: 12px; color: var(--text-muted); width: 22px; text-align: center; transition: transform 0.18s; }
+.topic-group.open .topic-chev { transform: rotate(180deg); }
+.topic-body { border-top: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--bg-elev); }
+.topic-body .vocab-row { background: var(--bg-card); padding: 11px 13px; }
+
 /* Grid for Modes */
 .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .mode-card {
@@ -515,6 +565,12 @@ button { cursor: pointer; border: none; background: none; }
   .stage-card { padding: 14px; gap: 10px; }
   .hero-banner > div:first-child { min-width: 0 !important; flex: 1 1 100% !important; }
   .section-title { flex-wrap: wrap; gap: 6px; }
+  .toolbar .select-field, .focus-bar .select-field { width: 100%; }
+  .topic-head { padding: 12px; }
+  .topic-head-left { min-width: 0; flex: 1 1 100%; }
+  .topic-actions { width: 100%; justify-content: flex-start; gap: 8px; }
+  .topic-actions .topic-chev { margin-left: auto; }
+  .vocab-row { flex-wrap: wrap; }
 }
 @media (max-width: 400px) {
   .topbar { padding: 0 8px; }
@@ -670,18 +726,28 @@ button { cursor: pointer; border: none; background: none; }
           <input id="fMeaning" class="input-field" style="width:100%;margin-top:4px" placeholder="VD: đạt được">
         </div>
         <div>
-          <label class="stat-lbl">Phiên âm IPA</label>
-          <input id="fIpa" class="input-field" style="width:100%;margin-top:4px" placeholder="/əˈtʃiːv/">
-        </div>
-        <div>
-          <label class="stat-lbl">Loại từ / Bộ chủ đề</label>
+          <label class="stat-lbl">Cấp độ & Từ loại</label>
           <div class="flex-row" style="gap:6px;margin-top:4px">
-            <select id="fPos" class="select-field" style="width:78px">
-              <option value="v">(v)</option><option value="n">(n)</option><option value="adj">(adj)</option><option value="adv">(adv)</option><option value="phr">(phr)</option>
+            <select id="fLevel" class="select-field" style="width:82px;padding:10px 6px">
+              <option value="">--</option>
+              <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+              <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
             </select>
-            <input id="fDeck" class="input-field" style="flex:1;min-width:0" value="Từ của tôi" placeholder="Tên bộ từ">
+            <select id="fPos" class="select-field" style="flex:1;min-width:0;padding:10px 6px">
+              <option value="n.">n.</option><option value="v.">v.</option><option value="adj.">adj.</option>
+              <option value="adv.">adv.</option><option value="phr.">phr.</option><option value="prep.">prep.</option>
+              <option value="conj.">conj.</option><option value="n./v.">n./v.</option>
+            </select>
           </div>
         </div>
+        <div>
+          <label class="stat-lbl">Chủ đề</label>
+          <input id="fDeck" list="topicDatalist" class="input-field" style="width:100%;margin-top:4px" value="Từ của tôi" placeholder="VD: Gia đình và con người">
+        </div>
+      </div>
+      <div class="mt-2">
+        <label class="stat-lbl">Phiên âm IPA (tùy chọn)</label>
+        <input id="fIpa" class="input-field" style="width:100%;margin-top:4px" placeholder="/əˈtʃiːv/">
       </div>
       <div class="mt-2">
         <label class="stat-lbl">Câu ví dụ tiếng Anh (tùy chọn)</label>
@@ -697,20 +763,35 @@ button { cursor: pointer; border: none; background: none; }
     <!-- Bulk / File Import -->
     <div id="impPanelBulk" class="hidden">
       <div class="card" style="background:var(--bg-input);margin-bottom:12px">
-        <div style="font-weight:700;font-size:14px;margin-bottom:6px">📂 Tải lên file Excel (.xlsx), CSV hoặc TXT</div>
-        <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">Cột 1: Từ tiếng Anh | Cột 2: Nghĩa tiếng Việt | Cột 3 (tùy chọn): Phiên âm | Cột 4: Ví dụ</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">📂 Tải lên file Excel (.xlsx), CSV, TSV hoặc TXT</div>
+        <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">
+          Tự nhận diện bảng 5 cột: <strong>Cấp độ | Chủ đề | English | Từ loại | Tiếng Việt</strong><br>
+          Hoặc định dạng cơ bản: <strong>English - Tiếng Việt</strong> (có thể thêm IPA, Ví dụ)
+        </div>
         <input type="file" id="fileImportInput" accept=".csv,.txt,.tsv,.xlsx" class="input-field" style="width:100%" onchange="handleFileUpload(event)">
       </div>
-      <div class="mb-2">
-        <label class="stat-lbl">Tên bộ chủ đề cho các từ nạp vào</label>
-        <input id="bulkDeck" class="input-field" style="width:100%;margin-top:4px" value="Bộ từ mới nạp">
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:8px" class="mb-2">
+        <div>
+          <label class="stat-lbl">Cấp độ mặc định</label>
+          <select id="bulkLevel" class="select-field" style="width:100%;margin-top:4px;padding:10px 8px">
+            <option value="">Tự nhận</option>
+            <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+            <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+          </select>
+        </div>
+        <div>
+          <label class="stat-lbl">Chủ đề mặc định (khi file không có cột Chủ đề)</label>
+          <input id="bulkDeck" list="topicDatalist" class="input-field" style="width:100%;margin-top:4px" value="Bộ từ mới nạp">
+        </div>
       </div>
       <div>
-        <label class="stat-lbl">Hoặc dán trực tiếp danh sách từ (mỗi dòng 1 từ, ngăn bằng dấu phẩy, tab, - hoặc |)</label>
-        <textarea id="bulkText" class="textarea-field" rows="6" style="width:100%;margin-top:4px" placeholder="deadline - hạn chót&#10;improve - cải thiện&#10;consistent | nhất quán, kiên trì"></textarea>
+        <label class="stat-lbl">Hoặc dán trực tiếp bảng từ (Excel / Google Sheets / văn bản)</label>
+        <textarea id="bulkText" class="textarea-field" rows="6" style="width:100%;margin-top:4px" placeholder="A1&#9;Thông tin cá nhân&#9;first name&#9;n.&#9;tên riêng&#10;hoặc:&#10;deadline - hạn chót"></textarea>
       </div>
       <button class="btn btn-primary btn-block mt-3" onclick="importBulkText()">⚡ Phân tích & Nạp vào kho</button>
+      <button class="btn btn-ghost btn-sm btn-block mt-2" onclick="loadBuiltinA1B1()">📚 Nạp lại bộ có sẵn A1–A2–B1 (670 từ, 36 chủ đề)</button>
     </div>
+    <datalist id="topicDatalist"></datalist>
   </div>
 </div>
 
@@ -782,19 +863,43 @@ button { cursor: pointer; border: none; background: none; }
   </div>
 </div>
 
-<!-- MODAL: EDIT NOTE / WORD -->
+<!-- MODAL: EDIT WORD / CLASSIFICATION / NOTE -->
 <div id="noteModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('noteModal')">
   <div class="modal-box">
     <div class="modal-head">
-      <div class="modal-title" id="noteModalTitle">✏️ Ghi chú mẹo nhớ</div>
+      <div class="modal-title" id="noteModalTitle">✏️ Sửa phân loại & ghi chú</div>
       <button class="icon-btn" onclick="closeModal('noteModal')">✕</button>
     </div>
     <input type="hidden" id="noteWordId">
+    <div style="display:grid;grid-template-columns:100px 1fr;gap:8px" class="mb-2">
+      <div>
+        <label class="stat-lbl">Cấp độ</label>
+        <select id="editLevel" class="select-field" style="width:100%;margin-top:4px;padding:9px 6px">
+          <option value="">Chưa gán</option>
+          <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+          <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+        </select>
+      </div>
+      <div>
+        <label class="stat-lbl">Chủ đề</label>
+        <input id="editTopic" list="topicDatalist" class="input-field" style="width:100%;margin-top:4px" placeholder="Tên chủ đề">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:100px 1fr;gap:8px" class="mb-2">
+      <div>
+        <label class="stat-lbl">Từ loại</label>
+        <input id="editPos" class="input-field" style="width:100%;margin-top:4px" placeholder="n. / v. / adj.">
+      </div>
+      <div>
+        <label class="stat-lbl">Nghĩa tiếng Việt</label>
+        <input id="editMeaning" class="input-field" style="width:100%;margin-top:4px" placeholder="Nghĩa tiếng Việt">
+      </div>
+    </div>
     <label class="stat-lbl">Mẹo nhớ cá nhân / Ngữ cảnh riêng</label>
     <textarea id="noteInput" class="textarea-field" rows="3" style="width:100%;margin-top:6px" placeholder="VD: Nhớ đến hình ảnh... hoặc hay gặp trong bài đọc..."></textarea>
     <div class="flex-row mt-3" style="justify-content:flex-end">
       <button class="btn btn-sm btn-ghost" onclick="closeModal('noteModal')">Hủy</button>
-      <button class="btn btn-sm btn-primary" onclick="saveWordNote()">Lưu ghi chú</button>
+      <button class="btn btn-sm btn-primary" onclick="saveWordNote()">Lưu thay đổi</button>
     </div>
   </div>
 </div>
@@ -861,36 +966,816 @@ const RANKS = [
 
 const SRS_INTERVALS = { 1:1, 2:2, 3:4, 4:7, 5:14 };
 const STORAGE_KEY = "lingoflow_offline_vip_v1";
+const LEVELS = ["A1","A2","B1","B2","C1","C2"];
+
+const RICH_META_MAP = Object.fromEntries(STARTER_WORDS.map(w => [w.word.toLowerCase(), w]));
+const BUILTIN_A1_B1_TSV = `Cấp độ	Chủ đề	English	Từ loại	Tiếng Việt
+A1	Thông tin cá nhân	first name	n.	tên riêng
+A1	Thông tin cá nhân	last name	n.	họ
+A1	Thông tin cá nhân	full name	n.	họ và tên
+A1	Thông tin cá nhân	age	n.	tuổi
+A1	Thông tin cá nhân	address	n.	địa chỉ
+A1	Thông tin cá nhân	phone number	n.	số điện thoại
+A1	Thông tin cá nhân	email address	n.	địa chỉ email
+A1	Thông tin cá nhân	country	n.	quốc gia
+A1	Thông tin cá nhân	city	n.	thành phố
+A1	Thông tin cá nhân	language	n.	ngôn ngữ
+A1	Thông tin cá nhân	nationality	n.	quốc tịch
+A1	Thông tin cá nhân	birthday	n.	sinh nhật
+A1	Thông tin cá nhân	date of birth	n.	ngày sinh
+A1	Thông tin cá nhân	name	n.	tên
+A1	Thông tin cá nhân	number	n.	con số
+A1	Thông tin cá nhân	postcode	n.	mã bưu chính
+A1	Thông tin cá nhân	address book	n.	sổ địa chỉ
+A1	Thông tin cá nhân	form	n.	biểu mẫu
+A1	Thông tin cá nhân	signature	n.	chữ ký
+A1	Gia đình và con người	family	n.	gia đình
+A1	Gia đình và con người	mother	n.	mẹ
+A1	Gia đình và con người	father	n.	bố, cha
+A1	Gia đình và con người	parent	n.	cha hoặc mẹ
+A1	Gia đình và con người	sister	n.	chị, em gái
+A1	Gia đình và con người	brother	n.	anh, em trai
+A1	Gia đình và con người	daughter	n.	con gái
+A1	Gia đình và con người	son	n.	con trai
+A1	Gia đình và con người	husband	n.	chồng
+A1	Gia đình và con người	wife	n.	vợ
+A1	Gia đình và con người	grandmother	n.	bà
+A1	Gia đình và con người	grandfather	n.	ông
+A1	Gia đình và con người	aunt	n.	cô, dì, bác gái
+A1	Gia đình và con người	uncle	n.	chú, bác, cậu
+A1	Gia đình và con người	cousin	n.	anh chị em họ
+A1	Gia đình và con người	baby	n.	em bé
+A1	Gia đình và con người	child	n.	trẻ em
+A1	Gia đình và con người	children	n.	những đứa trẻ
+A1	Gia đình và con người	friend	n.	bạn bè
+A1	Gia đình và con người	person	n.	người
+A1	Gia đình và con người	people	n.	mọi người
+A1	Nhà cửa và đồ dùng	house	n.	ngôi nhà
+A1	Nhà cửa và đồ dùng	flat	n.	căn hộ
+A1	Nhà cửa và đồ dùng	room	n.	phòng
+A1	Nhà cửa và đồ dùng	bedroom	n.	phòng ngủ
+A1	Nhà cửa và đồ dùng	bathroom	n.	phòng tắm
+A1	Nhà cửa và đồ dùng	kitchen	n.	nhà bếp
+A1	Nhà cửa và đồ dùng	living room	n.	phòng khách
+A1	Nhà cửa và đồ dùng	door	n.	cửa ra vào
+A1	Nhà cửa và đồ dùng	window	n.	cửa sổ
+A1	Nhà cửa và đồ dùng	wall	n.	bức tường
+A1	Nhà cửa và đồ dùng	floor	n.	sàn nhà
+A1	Nhà cửa và đồ dùng	table	n.	cái bàn
+A1	Nhà cửa và đồ dùng	chair	n.	cái ghế
+A1	Nhà cửa và đồ dùng	bed	n.	giường
+A1	Nhà cửa và đồ dùng	sofa	n.	ghế sofa
+A1	Nhà cửa và đồ dùng	lamp	n.	đèn
+A1	Nhà cửa và đồ dùng	mirror	n.	gương
+A1	Nhà cửa và đồ dùng	key	n.	chìa khóa
+A1	Nhà cửa và đồ dùng	garden	n.	khu vườn
+A1	Nhà cửa và đồ dùng	clock	n.	đồng hồ treo tường
+A1	Thói quen hằng ngày	get up	phr.	thức dậy
+A1	Thói quen hằng ngày	wake up	phr.	thức giấc
+A1	Thói quen hằng ngày	wash	v.	rửa, giặt
+A1	Thói quen hằng ngày	have a shower	phr.	tắm vòi sen
+A1	Thói quen hằng ngày	brush your teeth	phr.	đánh răng
+A1	Thói quen hằng ngày	get dressed	phr.	mặc quần áo
+A1	Thói quen hằng ngày	have breakfast	phr.	ăn sáng
+A1	Thói quen hằng ngày	go to work	phr.	đi làm
+A1	Thói quen hằng ngày	go to school	phr.	đi học
+A1	Thói quen hằng ngày	have lunch	phr.	ăn trưa
+A1	Thói quen hằng ngày	go home	phr.	về nhà
+A1	Thói quen hằng ngày	have dinner	phr.	ăn tối
+A1	Thói quen hằng ngày	watch TV	phr.	xem tivi
+A1	Thói quen hằng ngày	read a book	phr.	đọc sách
+A1	Thói quen hằng ngày	go to bed	phr.	đi ngủ
+A1	Thói quen hằng ngày	sleep	v.	ngủ
+A1	Thói quen hằng ngày	work	v.	làm việc
+A1	Thói quen hằng ngày	study	v.	học
+A1	Thời gian và ngày tháng	Monday	n.	thứ Hai
+A1	Thời gian và ngày tháng	Tuesday	n.	thứ Ba
+A1	Thời gian và ngày tháng	Wednesday	n.	thứ Tư
+A1	Thời gian và ngày tháng	Thursday	n.	thứ Năm
+A1	Thời gian và ngày tháng	Friday	n.	thứ Sáu
+A1	Thời gian và ngày tháng	Saturday	n.	thứ Bảy
+A1	Thời gian và ngày tháng	Sunday	n.	Chủ nhật
+A1	Thời gian và ngày tháng	weekend	n.	cuối tuần
+A1	Thời gian và ngày tháng	week	n.	tuần
+A1	Thời gian và ngày tháng	month	n.	tháng
+A1	Thời gian và ngày tháng	year	n.	năm
+A1	Thời gian và ngày tháng	morning	n.	buổi sáng
+A1	Thời gian và ngày tháng	afternoon	n.	buổi chiều
+A1	Thời gian và ngày tháng	evening	n.	buổi tối
+A1	Thời gian và ngày tháng	night	n.	đêm
+A1	Thời gian và ngày tháng	today	adv.	hôm nay
+A1	Thời gian và ngày tháng	tomorrow	adv.	ngày mai
+A1	Thời gian và ngày tháng	yesterday	adv.	hôm qua
+A1	Đồ ăn và thức uống	bread	n.	bánh mì
+A1	Đồ ăn và thức uống	rice	n.	cơm, gạo
+A1	Đồ ăn và thức uống	noodles	n.	mì
+A1	Đồ ăn và thức uống	meat	n.	thịt
+A1	Đồ ăn và thức uống	chicken	n.	thịt gà, gà
+A1	Đồ ăn và thức uống	fish	n.	cá
+A1	Đồ ăn và thức uống	egg	n.	trứng
+A1	Đồ ăn và thức uống	cheese	n.	phô mai
+A1	Đồ ăn và thức uống	milk	n.	sữa
+A1	Đồ ăn và thức uống	water	n.	nước
+A1	Đồ ăn và thức uống	tea	n.	trà
+A1	Đồ ăn và thức uống	coffee	n.	cà phê
+A1	Đồ ăn và thức uống	juice	n.	nước ép
+A1	Đồ ăn và thức uống	apple	n.	quả táo
+A1	Đồ ăn và thức uống	banana	n.	quả chuối
+A1	Đồ ăn và thức uống	orange	n.	quả cam
+A1	Đồ ăn và thức uống	grape	n.	quả nho
+A1	Đồ ăn và thức uống	tomato	n.	cà chua
+A1	Đồ ăn và thức uống	potato	n.	khoai tây
+A1	Đồ ăn và thức uống	carrot	n.	cà rốt
+A1	Đồ ăn và thức uống	salad	n.	món rau trộn
+A1	Đồ ăn và thức uống	soup	n.	súp, canh
+A1	Đồ ăn và thức uống	sugar	n.	đường
+A1	Đồ ăn và thức uống	salt	n.	muối
+A1	Đồ ăn và thức uống	hungry	adj.	đói
+A1	Đồ ăn và thức uống	thirsty	adj.	khát
+A1	Quần áo và cơ thể	shirt	n.	áo sơ mi
+A1	Quần áo và cơ thể	T-shirt	n.	áo phông
+A1	Quần áo và cơ thể	trousers	n.	quần dài
+A1	Quần áo và cơ thể	jeans	n.	quần bò
+A1	Quần áo và cơ thể	dress	n.	váy liền
+A1	Quần áo và cơ thể	skirt	n.	chân váy
+A1	Quần áo và cơ thể	jacket	n.	áo khoác
+A1	Quần áo và cơ thể	shoes	n.	giày
+A1	Quần áo và cơ thể	socks	n.	tất, vớ
+A1	Quần áo và cơ thể	hat	n.	mũ
+A1	Quần áo và cơ thể	head	n.	đầu
+A1	Quần áo và cơ thể	face	n.	khuôn mặt
+A1	Quần áo và cơ thể	eye	n.	mắt
+A1	Quần áo và cơ thể	ear	n.	tai
+A1	Quần áo và cơ thể	nose	n.	mũi
+A1	Quần áo và cơ thể	mouth	n.	miệng
+A1	Quần áo và cơ thể	hand	n.	bàn tay
+A1	Quần áo và cơ thể	foot	n.	bàn chân
+A1	Trường học và công việc	school	n.	trường học
+A1	Trường học và công việc	teacher	n.	giáo viên
+A1	Trường học và công việc	student	n.	học sinh, sinh viên
+A1	Trường học và công việc	class	n.	lớp học
+A1	Trường học và công việc	classroom	n.	phòng học
+A1	Trường học và công việc	book	n.	sách
+A1	Trường học và công việc	pen	n.	bút mực
+A1	Trường học và công việc	pencil	n.	bút chì
+A1	Trường học và công việc	bag	n.	túi, cặp
+A1	Trường học và công việc	desk	n.	bàn học, bàn làm việc
+A1	Trường học và công việc	job	n.	công việc, nghề nghiệp
+A1	Trường học và công việc	doctor	n.	bác sĩ
+A1	Trường học và công việc	nurse	n.	y tá
+A1	Trường học và công việc	driver	n.	tài xế
+A1	Trường học và công việc	shop assistant	n.	nhân viên bán hàng
+A1	Trường học và công việc	office	n.	văn phòng
+A1	Trường học và công việc	homework	n.	bài tập về nhà
+A1	Trường học và công việc	question	n.	câu hỏi
+A1	Địa điểm và đi lại	street	n.	đường phố
+A1	Địa điểm và đi lại	road	n.	con đường
+A1	Địa điểm và đi lại	shop	n.	cửa hàng
+A1	Địa điểm và đi lại	supermarket	n.	siêu thị
+A1	Địa điểm và đi lại	bank	n.	ngân hàng
+A1	Địa điểm và đi lại	hospital	n.	bệnh viện
+A1	Địa điểm và đi lại	park	n.	công viên
+A1	Địa điểm và đi lại	restaurant	n.	nhà hàng
+A1	Địa điểm và đi lại	café	n.	quán cà phê
+A1	Địa điểm và đi lại	hotel	n.	khách sạn
+A1	Địa điểm và đi lại	station	n.	nhà ga
+A1	Địa điểm và đi lại	bus	n.	xe buýt
+A1	Địa điểm và đi lại	train	n.	tàu hỏa
+A1	Địa điểm và đi lại	car	n.	ô tô
+A1	Địa điểm và đi lại	taxi	n.	taxi
+A1	Địa điểm và đi lại	bicycle	n.	xe đạp
+A1	Địa điểm và đi lại	motorbike	n.	xe máy
+A1	Địa điểm và đi lại	walk	v.	đi bộ
+A1	Địa điểm và đi lại	left	n./adv.	bên trái, sang trái
+A1	Địa điểm và đi lại	right	n./adv.	bên phải, sang phải
+A1	Thời tiết và thiên nhiên	weather	n.	thời tiết
+A1	Thời tiết và thiên nhiên	sun	n.	mặt trời
+A1	Thời tiết và thiên nhiên	rain	n.	mưa
+A1	Thời tiết và thiên nhiên	snow	n.	tuyết
+A1	Thời tiết và thiên nhiên	wind	n.	gió
+A1	Thời tiết và thiên nhiên	cloud	n.	mây
+A1	Thời tiết và thiên nhiên	hot	adj.	nóng
+A1	Thời tiết và thiên nhiên	cold	adj.	lạnh
+A1	Thời tiết và thiên nhiên	warm	adj.	ấm
+A1	Thời tiết và thiên nhiên	cool	adj.	mát
+A1	Thời tiết và thiên nhiên	sunny	adj.	có nắng
+A1	Thời tiết và thiên nhiên	rainy	adj.	có mưa
+A1	Thời tiết và thiên nhiên	tree	n.	cây
+A1	Thời tiết và thiên nhiên	flower	n.	hoa
+A1	Thời tiết và thiên nhiên	animal	n.	động vật
+A1	Động vật	cat	n.	mèo
+A1	Động vật	dog	n.	chó
+A1	Động vật	bird	n.	chim
+A1	Động vật	horse	n.	ngựa
+A1	Động vật	cow	n.	bò
+A1	Động vật	sheep	n.	cừu
+A1	Động vật	pig	n.	lợn, heo
+A1	Động vật	rabbit	n.	thỏ
+A1	Động vật	duck	n.	vịt
+A1	Động vật	mouse	n.	chuột
+A1	Động vật	pet	n.	thú cưng
+A1	Động vật	farm	n.	nông trại
+A1	Động vật	zoo	n.	sở thú
+A1	Động vật	sea	n.	biển
+A1	Động vật	river	n.	sông
+A1	Động từ thông dụng	be	v.	thì, là, ở
+A1	Động từ thông dụng	have	v.	có
+A1	Động từ thông dụng	do	v.	làm
+A1	Động từ thông dụng	go	v.	đi
+A1	Động từ thông dụng	come	v.	đến
+A1	Động từ thông dụng	live	v.	sống
+A1	Động từ thông dụng	like	v.	thích
+A1	Động từ thông dụng	want	v.	muốn
+A1	Động từ thông dụng	need	v.	cần
+A1	Động từ thông dụng	eat	v.	ăn
+A1	Động từ thông dụng	drink	v.	uống
+A1	Động từ thông dụng	speak	v.	nói
+A1	Động từ thông dụng	listen	v.	nghe
+A1	Động từ thông dụng	see	v.	nhìn thấy
+A1	Động từ thông dụng	buy	v.	mua
+A1	Động từ thông dụng	make	v.	làm, tạo ra
+A1	Động từ thông dụng	play	v.	chơi
+A1	Động từ thông dụng	open	v.	mở
+A1	Tính từ và cảm xúc cơ bản	good	adj.	tốt
+A1	Tính từ và cảm xúc cơ bản	bad	adj.	xấu, tệ
+A1	Tính từ và cảm xúc cơ bản	big	adj.	to, lớn
+A1	Tính từ và cảm xúc cơ bản	small	adj.	nhỏ
+A1	Tính từ và cảm xúc cơ bản	new	adj.	mới
+A1	Tính từ và cảm xúc cơ bản	old	adj.	cũ, già
+A1	Tính từ và cảm xúc cơ bản	young	adj.	trẻ
+A1	Tính từ và cảm xúc cơ bản	beautiful	adj.	đẹp
+A1	Tính từ và cảm xúc cơ bản	easy	adj.	dễ
+A1	Tính từ và cảm xúc cơ bản	difficult	adj.	khó
+A1	Tính từ và cảm xúc cơ bản	happy	adj.	vui vẻ
+A1	Tính từ và cảm xúc cơ bản	sad	adj.	buồn
+A1	Tính từ và cảm xúc cơ bản	tired	adj.	mệt
+A1	Tính từ và cảm xúc cơ bản	nice	adj.	dễ chịu, tốt bụng
+A1	Tính từ và cảm xúc cơ bản	fast	adj./adv.	nhanh
+A1	Tính từ và cảm xúc cơ bản	slow	adj./adv.	chậm
+A1	Tính từ và cảm xúc cơ bản	clean	adj.	sạch
+A1	Tính từ và cảm xúc cơ bản	dirty	adj.	bẩn
+A1	Tính từ và cảm xúc cơ bản	cheap	adj.	rẻ
+A1	Tính từ và cảm xúc cơ bản	expensive	adj.	đắt
+A2	Du lịch và kỳ nghỉ	holiday	n.	kỳ nghỉ
+A2	Du lịch và kỳ nghỉ	trip	n.	chuyến đi
+A2	Du lịch và kỳ nghỉ	journey	n.	hành trình
+A2	Du lịch và kỳ nghỉ	travel	v./n.	du lịch, việc đi lại
+A2	Du lịch và kỳ nghỉ	travel agent	n.	đại lý du lịch
+A2	Du lịch và kỳ nghỉ	passport	n.	hộ chiếu
+A2	Du lịch và kỳ nghỉ	suitcase	n.	va li
+A2	Du lịch và kỳ nghỉ	luggage	n.	hành lý
+A2	Du lịch và kỳ nghỉ	map	n.	bản đồ
+A2	Du lịch và kỳ nghỉ	tourist	n.	khách du lịch
+A2	Du lịch và kỳ nghỉ	tour	n.	chuyến tham quan
+A2	Du lịch và kỳ nghỉ	guidebook	n.	sách hướng dẫn du lịch
+A2	Du lịch và kỳ nghỉ	airport	n.	sân bay
+A2	Du lịch và kỳ nghỉ	flight	n.	chuyến bay
+A2	Du lịch và kỳ nghỉ	arrive	v.	đến nơi
+A2	Du lịch và kỳ nghỉ	depart	v.	khởi hành
+A2	Du lịch và kỳ nghỉ	delay	n./v.	sự trì hoãn, làm chậm
+A2	Du lịch và kỳ nghỉ	reservation	n.	sự đặt chỗ
+A2	Du lịch và kỳ nghỉ	single room	n.	phòng đơn
+A2	Du lịch và kỳ nghỉ	double room	n.	phòng đôi
+A2	Du lịch và kỳ nghỉ	guest	n.	khách
+A2	Du lịch và kỳ nghỉ	abroad	adv.	ở nước ngoài
+A2	Du lịch và kỳ nghỉ	sightseeing	n.	việc tham quan
+A2	Du lịch và kỳ nghỉ	souvenir	n.	quà lưu niệm
+A2	Du lịch và kỳ nghỉ	beach	n.	bãi biển
+A2	Mua sắm và tiền bạc	price	n.	giá
+A2	Mua sắm và tiền bạc	cost	n./v.	chi phí, có giá
+A2	Mua sắm và tiền bạc	cash	n.	tiền mặt
+A2	Mua sắm và tiền bạc	credit card	n.	thẻ tín dụng
+A2	Mua sắm và tiền bạc	receipt	n.	hóa đơn
+A2	Mua sắm và tiền bạc	change	n.	tiền thừa
+A2	Mua sắm và tiền bạc	sale	n.	đợt giảm giá
+A2	Mua sắm và tiền bạc	discount	n.	mức giảm giá
+A2	Mua sắm và tiền bạc	size	n.	kích cỡ
+A2	Mua sắm và tiền bạc	try on	phr.	mặc thử
+A2	Mua sắm và tiền bạc	customer	n.	khách hàng
+A2	Mua sắm và tiền bạc	shopkeeper	n.	chủ cửa hàng
+A2	Mua sắm và tiền bạc	wallet	n.	ví tiền
+A2	Mua sắm và tiền bạc	purse	n.	ví nhỏ, ví nữ
+A2	Mua sắm và tiền bạc	spend	v.	tiêu tiền, dành thời gian
+A2	Mua sắm và tiền bạc	save	v.	tiết kiệm
+A2	Mua sắm và tiền bạc	earn	v.	kiếm tiền
+A2	Mua sắm và tiền bạc	borrow	v.	vay, mượn
+A2	Mua sắm và tiền bạc	lend	v.	cho vay, cho mượn
+A2	Mua sắm và tiền bạc	afford	v.	có đủ tiền để mua
+A2	Nấu ăn và bữa ăn	meal	n.	bữa ăn
+A2	Nấu ăn và bữa ăn	recipe	n.	công thức nấu ăn
+A2	Nấu ăn và bữa ăn	ingredient	n.	nguyên liệu
+A2	Nấu ăn và bữa ăn	menu	n.	thực đơn
+A2	Nấu ăn và bữa ăn	order	v./n.	gọi món, đơn đặt hàng
+A2	Nấu ăn và bữa ăn	boil	v.	luộc, đun sôi
+A2	Nấu ăn và bữa ăn	fry	v.	chiên, rán
+A2	Nấu ăn và bữa ăn	bake	v.	nướng bánh
+A2	Nấu ăn và bữa ăn	roast	v.	quay, nướng
+A2	Nấu ăn và bữa ăn	mix	v.	trộn
+A2	Nấu ăn và bữa ăn	chop	v.	chặt, thái
+A2	Nấu ăn và bữa ăn	slice	n./v.	lát, thái lát
+A2	Nấu ăn và bữa ăn	delicious	adj.	ngon
+A2	Nấu ăn và bữa ăn	spicy	adj.	cay
+A2	Nấu ăn và bữa ăn	sweet	adj.	ngọt
+A2	Nấu ăn và bữa ăn	sour	adj.	chua
+A2	Nấu ăn và bữa ăn	bitter	adj.	đắng
+A2	Nấu ăn và bữa ăn	boiled	adj.	được luộc
+A2	Sức khỏe và cơ thể	health	n.	sức khỏe
+A2	Sức khỏe và cơ thể	ill	adj.	ốm
+A2	Sức khỏe và cơ thể	sick	adj.	ốm, buồn nôn
+A2	Sức khỏe và cơ thể	pain	n.	cơn đau
+A2	Sức khỏe và cơ thể	headache	n.	đau đầu
+A2	Sức khỏe và cơ thể	stomach ache	n.	đau bụng
+A2	Sức khỏe và cơ thể	toothache	n.	đau răng
+A2	Sức khỏe và cơ thể	flu	n.	bệnh cúm
+A2	Sức khỏe và cơ thể	cough	n./v.	cơn ho, ho
+A2	Sức khỏe và cơ thể	temperature	n.	nhiệt độ, cơn sốt
+A2	Sức khỏe và cơ thể	medicine	n.	thuốc
+A2	Sức khỏe và cơ thể	appointment	n.	cuộc hẹn
+A2	Sức khỏe và cơ thể	dentist	n.	nha sĩ
+A2	Sức khỏe và cơ thể	patient	n.	bệnh nhân
+A2	Sức khỏe và cơ thể	exercise	n./v.	bài tập, tập thể dục
+A2	Sức khỏe và cơ thể	healthy	adj.	khỏe mạnh
+A2	Sức khỏe và cơ thể	unhealthy	adj.	không lành mạnh
+A2	Sức khỏe và cơ thể	hurt	v.	làm đau, bị đau
+A2	Sức khỏe và cơ thể	rest	n./v.	sự nghỉ ngơi, nghỉ ngơi
+A2	Sức khỏe và cơ thể	fit	adj.	khỏe, cân đối
+A2	Việc nhà và sinh hoạt	do the washing	phr.	giặt quần áo
+A2	Việc nhà và sinh hoạt	do the washing-up	phr.	rửa bát
+A2	Việc nhà và sinh hoạt	do the cleaning	phr.	dọn dẹp
+A2	Việc nhà và sinh hoạt	sweep	v.	quét
+A2	Việc nhà và sinh hoạt	mop	v.	lau nhà
+A2	Việc nhà và sinh hoạt	vacuum	v.	hút bụi
+A2	Việc nhà và sinh hoạt	tidy	v.	dọn gọn
+A2	Việc nhà và sinh hoạt	tidy up	phr.	dọn dẹp ngăn nắp
+A2	Việc nhà và sinh hoạt	wash up	phr.	rửa bát
+A2	Việc nhà và sinh hoạt	dishwasher	n.	máy rửa bát
+A2	Việc nhà và sinh hoạt	washing machine	n.	máy giặt
+A2	Việc nhà và sinh hoạt	fridge	n.	tủ lạnh
+A2	Việc nhà và sinh hoạt	shelf	n.	kệ
+A2	Việc nhà và sinh hoạt	cupboard	n.	tủ đựng đồ
+A2	Việc nhà và sinh hoạt	repair	v./n.	sửa chữa, việc sửa chữa
+A2	Việc nhà và sinh hoạt	broken	adj.	bị hỏng
+A2	Sở thích và thể thao	hobby	n.	sở thích
+A2	Sở thích và thể thao	sport	n.	môn thể thao
+A2	Sở thích và thể thao	football	n.	bóng đá
+A2	Sở thích và thể thao	basketball	n.	bóng rổ
+A2	Sở thích và thể thao	tennis	n.	quần vợt
+A2	Sở thích và thể thao	swimming	n.	môn bơi
+A2	Sở thích và thể thao	cycling	n.	đạp xe
+A2	Sở thích và thể thao	jogging	n.	chạy bộ
+A2	Sở thích và thể thao	team	n.	đội
+A2	Sở thích và thể thao	match	n.	trận đấu
+A2	Sở thích và thể thao	player	n.	người chơi, cầu thủ
+A2	Sở thích và thể thao	win	v.	thắng
+A2	Sở thích và thể thao	lose	v.	thua
+A2	Sở thích và thể thao	draw	n./v.	trận hòa, hòa
+A2	Sở thích và thể thao	practice	n./v.	việc luyện tập, luyện tập
+A2	Sở thích và thể thao	concert	n.	buổi hòa nhạc
+A2	Sở thích và thể thao	dance	n./v.	điệu nhảy, nhảy
+A2	Sở thích và thể thao	collect	v.	sưu tầm
+A2	Sở thích và thể thao	collection	n.	bộ sưu tập
+A2	Sở thích và thể thao	photography	n.	nhiếp ảnh
+A2	Thành phố và dịch vụ	post office	n.	bưu điện
+A2	Thành phố và dịch vụ	police station	n.	đồn cảnh sát
+A2	Thành phố và dịch vụ	library	n.	thư viện
+A2	Thành phố và dịch vụ	museum	n.	bảo tàng
+A2	Thành phố và dịch vụ	cinema	n.	rạp chiếu phim
+A2	Thành phố và dịch vụ	theatre	n.	nhà hát
+A2	Thành phố và dịch vụ	chemist's	n.	hiệu thuốc
+A2	Thành phố và dịch vụ	bakery	n.	tiệm bánh
+A2	Thành phố và dịch vụ	bookshop	n.	hiệu sách
+A2	Thành phố và dịch vụ	crossroads	n.	ngã tư
+A2	Thành phố và dịch vụ	traffic lights	n.	đèn giao thông
+A2	Thành phố và dịch vụ	crowded	adj.	đông đúc
+A2	Thành phố và dịch vụ	quiet	adj.	yên tĩnh
+A2	Thành phố và dịch vụ	noisy	adj.	ồn ào
+A2	Thành phố và dịch vụ	turn left	phr.	rẽ trái
+A2	Thành phố và dịch vụ	turn right	phr.	rẽ phải
+A2	Thành phố và dịch vụ	straight on	adv.	đi thẳng
+A2	Thành phố và dịch vụ	across from	prep.	đối diện
+A2	Học tập và công việc	lesson	n.	bài học
+A2	Học tập và công việc	subject	n.	môn học, chủ đề
+A2	Học tập và công việc	exam	n.	kỳ thi
+A2	Học tập và công việc	mark	n./v.	điểm số, chấm điểm
+A2	Học tập và công việc	pass	v.	đỗ, vượt qua
+A2	Học tập và công việc	fail	v.	trượt, thất bại
+A2	Học tập và công việc	degree	n.	bằng cấp
+A2	Học tập và công việc	university	n.	trường đại học
+A2	Học tập và công việc	course	n.	khóa học
+A2	Học tập và công việc	learn	v.	học, tiếp thu
+A2	Học tập và công việc	teach	v.	dạy
+A2	Học tập và công việc	uniform	n.	đồng phục
+A2	Học tập và công việc	colleague	n.	đồng nghiệp
+A2	Học tập và công việc	boss	n.	sếp
+A2	Học tập và công việc	meeting	n.	cuộc họp
+A2	Học tập và công việc	salary	n.	lương
+A2	Học tập và công việc	full-time	adj./adv.	toàn thời gian
+A2	Học tập và công việc	part-time	adj./adv.	bán thời gian
+A2	Công nghệ và giao tiếp	computer	n.	máy tính
+A2	Công nghệ và giao tiếp	laptop	n.	máy tính xách tay
+A2	Công nghệ và giao tiếp	mobile phone	n.	điện thoại di động
+A2	Công nghệ và giao tiếp	screen	n.	màn hình
+A2	Công nghệ và giao tiếp	keyboard	n.	bàn phím
+A2	Công nghệ và giao tiếp	website	n.	trang web
+A2	Công nghệ và giao tiếp	internet	n.	mạng internet
+A2	Công nghệ và giao tiếp	message	n.	tin nhắn
+A2	Công nghệ và giao tiếp	text	n./v.	tin nhắn, nhắn tin
+A2	Công nghệ và giao tiếp	call	n./v.	cuộc gọi, gọi điện
+A2	Công nghệ và giao tiếp	email	n./v.	thư điện tử, gửi email
+A2	Công nghệ và giao tiếp	online	adj./adv.	trực tuyến
+A2	Công nghệ và giao tiếp	download	v.	tải xuống
+A2	Công nghệ và giao tiếp	upload	v.	tải lên
+A2	Công nghệ và giao tiếp	turn on	phr.	bật
+A2	Công nghệ và giao tiếp	turn off	phr.	tắt
+A2	Công nghệ và giao tiếp	send	v.	gửi
+A2	Công nghệ và giao tiếp	receive	v.	nhận
+A2	Thiên nhiên và thời tiết	forecast	n./v.	dự báo thời tiết, dự báo
+A2	Thiên nhiên và thời tiết	season	n.	mùa
+A2	Thiên nhiên và thời tiết	spring	n.	mùa xuân
+A2	Thiên nhiên và thời tiết	summer	n.	mùa hè
+A2	Thiên nhiên và thời tiết	autumn	n.	mùa thu
+A2	Thiên nhiên và thời tiết	winter	n.	mùa đông
+A2	Thiên nhiên và thời tiết	storm	n.	bão
+A2	Thiên nhiên và thời tiết	fog	n.	sương mù
+A2	Thiên nhiên và thời tiết	foggy	adj.	có sương mù
+A2	Thiên nhiên và thời tiết	cloudy	adj.	nhiều mây
+A2	Thiên nhiên và thời tiết	windy	adj.	có gió
+A2	Thiên nhiên và thời tiết	wet	adj.	ướt
+A2	Thiên nhiên và thời tiết	dry	adj.	khô
+A2	Thiên nhiên và thời tiết	mountain	n.	núi
+A2	Thiên nhiên và thời tiết	lake	n.	hồ
+A2	Thiên nhiên và thời tiết	forest	n.	rừng
+A2	Cảm xúc và quan hệ xã hội	excited	adj.	hào hứng
+A2	Cảm xúc và quan hệ xã hội	worried	adj.	lo lắng
+A2	Cảm xúc và quan hệ xã hội	bored	adj.	chán
+A2	Cảm xúc và quan hệ xã hội	surprised	adj.	ngạc nhiên
+A2	Cảm xúc và quan hệ xã hội	interested	adj.	quan tâm, hứng thú
+A2	Cảm xúc và quan hệ xã hội	afraid	adj.	sợ
+A2	Cảm xúc và quan hệ xã hội	angry	adj.	tức giận
+A2	Cảm xúc và quan hệ xã hội	feel	v.	cảm thấy
+A2	Cảm xúc và quan hệ xã hội	invite	v.	mời
+A2	Cảm xúc và quan hệ xã hội	invitation	n.	lời mời
+A2	Cảm xúc và quan hệ xã hội	visit	v.	thăm
+A2	Cảm xúc và quan hệ xã hội	neighbour	n.	hàng xóm
+A2	Cảm xúc và quan hệ xã hội	neighbourhood	n.	khu dân cư
+A2	Cảm xúc và quan hệ xã hội	married	adj.	đã kết hôn
+A2	Cảm xúc và quan hệ xã hội	single	adj.	độc thân
+A2	Cảm xúc và quan hệ xã hội	relationship	n.	mối quan hệ
+A2	Cảm xúc và quan hệ xã hội	argue	v.	tranh cãi
+A2	Cảm xúc và quan hệ xã hội	promise	n./v.	lời hứa, hứa
+A2	Cảm xúc và quan hệ xã hội	miss	v.	nhớ, lỡ
+A2	Cảm xúc và quan hệ xã hội	celebrate	v.	ăn mừng, tổ chức kỷ niệm
+B1	Nghề nghiệp và nơi làm việc	career	n.	sự nghiệp
+B1	Nghề nghiệp và nơi làm việc	application	n.	đơn xin việc
+B1	Nghề nghiệp và nơi làm việc	applicant	n.	ứng viên
+B1	Nghề nghiệp và nơi làm việc	interview	n./v.	buổi phỏng vấn, phỏng vấn
+B1	Nghề nghiệp và nơi làm việc	employer	n.	người sử dụng lao động
+B1	Nghề nghiệp và nơi làm việc	employee	n.	nhân viên
+B1	Nghề nghiệp và nơi làm việc	experience	n.	kinh nghiệm
+B1	Nghề nghiệp và nơi làm việc	qualification	n.	trình độ chuyên môn
+B1	Nghề nghiệp và nơi làm việc	skill	n.	kỹ năng
+B1	Nghề nghiệp và nơi làm việc	responsibility	n.	trách nhiệm
+B1	Nghề nghiệp và nơi làm việc	task	n.	nhiệm vụ
+B1	Nghề nghiệp và nơi làm việc	deadline	n.	hạn chót
+B1	Nghề nghiệp và nơi làm việc	promotion	n.	sự thăng chức
+B1	Nghề nghiệp và nơi làm việc	retire	v.	nghỉ hưu
+B1	Nghề nghiệp và nơi làm việc	unemployed	adj.	thất nghiệp
+B1	Nghề nghiệp và nơi làm việc	self-employed	adj.	tự kinh doanh
+B1	Nghề nghiệp và nơi làm việc	workplace	n.	nơi làm việc
+B1	Giáo dục và kỹ năng	education	n.	giáo dục
+B1	Giáo dục và kỹ năng	training	n.	đào tạo
+B1	Giáo dục và kỹ năng	research	n./v.	nghiên cứu
+B1	Giáo dục và kỹ năng	knowledge	n.	kiến thức
+B1	Giáo dục và kỹ năng	ability	n.	khả năng
+B1	Giáo dục và kỹ năng	improve	v.	cải thiện
+B1	Giáo dục và kỹ năng	develop	v.	phát triển
+B1	Giáo dục và kỹ năng	achieve	v.	đạt được
+B1	Giáo dục và kỹ năng	achievement	n.	thành tựu
+B1	Giáo dục và kỹ năng	progress	n./v.	tiến bộ, tiến triển
+B1	Giáo dục và kỹ năng	concentrate	v.	tập trung
+B1	Giáo dục và kỹ năng	concentration	n.	sự tập trung
+B1	Giáo dục và kỹ năng	revise	v.	ôn tập
+B1	Giáo dục và kỹ năng	revision	n.	sự ôn tập
+B1	Giáo dục và kỹ năng	certificate	n.	chứng chỉ
+B1	Giáo dục và kỹ năng	training course	n.	khóa đào tạo
+B1	Giáo dục và kỹ năng	qualified	adj.	đủ trình độ
+B1	Giáo dục và kỹ năng	degree course	n.	chương trình cấp bằng
+B1	Du lịch và văn hóa	destination	n.	điểm đến
+B1	Du lịch và văn hóa	accommodation	n.	chỗ ở
+B1	Du lịch và văn hóa	departure	n.	sự khởi hành
+B1	Du lịch và văn hóa	arrival	n.	sự đến nơi
+B1	Du lịch và văn hóa	passenger	n.	hành khách
+B1	Du lịch và văn hóa	public transport	n.	phương tiện công cộng
+B1	Du lịch và văn hóa	route	n.	tuyến đường
+B1	Du lịch và văn hóa	traffic jam	n.	tắc đường
+B1	Du lịch và văn hóa	border	n.	biên giới
+B1	Du lịch và văn hóa	local	adj./n.	địa phương, người địa phương
+B1	Du lịch và văn hóa	foreign	adj.	nước ngoài
+B1	Du lịch và văn hóa	culture	n.	văn hóa
+B1	Du lịch và văn hóa	custom	n.	phong tục
+B1	Du lịch và văn hóa	tradition	n.	truyền thống
+B1	Du lịch và văn hóa	traditional	adj.	mang tính truyền thống
+B1	Du lịch và văn hóa	typical	adj.	điển hình
+B1	Du lịch và văn hóa	festival	n.	lễ hội
+B1	Du lịch và văn hóa	sight	n.	địa điểm tham quan
+B1	Giao tiếp và quan điểm	opinion	n.	ý kiến
+B1	Giao tiếp và quan điểm	point of view	n.	quan điểm
+B1	Giao tiếp và quan điểm	agree	v.	đồng ý
+B1	Giao tiếp và quan điểm	disagree	v.	không đồng ý
+B1	Giao tiếp và quan điểm	suggest	v.	đề xuất, gợi ý
+B1	Giao tiếp và quan điểm	recommend	v.	khuyên, đề xuất
+B1	Giao tiếp và quan điểm	explain	v.	giải thích
+B1	Giao tiếp và quan điểm	describe	v.	miêu tả
+B1	Giao tiếp và quan điểm	discuss	v.	thảo luận
+B1	Giao tiếp và quan điểm	conversation	n.	cuộc trò chuyện
+B1	Giao tiếp và quan điểm	discussion	n.	cuộc thảo luận
+B1	Giao tiếp và quan điểm	debate	n./v.	cuộc tranh luận, tranh luận
+B1	Giao tiếp và quan điểm	communicate	v.	giao tiếp
+B1	Giao tiếp và quan điểm	communication	n.	sự giao tiếp
+B1	Giao tiếp và quan điểm	express	v.	bày tỏ
+B1	Giao tiếp và quan điểm	respond	v.	phản hồi
+B1	Giao tiếp và quan điểm	response	n.	câu trả lời, phản hồi
+B1	Giao tiếp và quan điểm	persuade	v.	thuyết phục
+B1	Môi trường và khoa học	environment	n.	môi trường
+B1	Môi trường và khoa học	environmental	adj.	thuộc về môi trường
+B1	Môi trường và khoa học	pollution	n.	ô nhiễm
+B1	Môi trường và khoa học	pollute	v.	gây ô nhiễm
+B1	Môi trường và khoa học	climate	n.	khí hậu
+B1	Môi trường và khoa học	climate change	n.	biến đổi khí hậu
+B1	Môi trường và khoa học	global warming	n.	sự nóng lên toàn cầu
+B1	Môi trường và khoa học	energy	n.	năng lượng
+B1	Môi trường và khoa học	renewable	adj.	có thể tái tạo
+B1	Môi trường và khoa học	electricity	n.	điện
+B1	Môi trường và khoa học	resource	n.	tài nguyên
+B1	Môi trường và khoa học	recycle	v.	tái chế
+B1	Môi trường và khoa học	recycling	n.	việc tái chế
+B1	Môi trường và khoa học	waste	n./v.	rác thải, lãng phí
+B1	Môi trường và khoa học	reduce	v.	giảm
+B1	Môi trường và khoa học	increase	v./n.	tăng, sự gia tăng
+B1	Môi trường và khoa học	researcher	n.	nhà nghiên cứu
+B1	Môi trường và khoa học	experiment	n./v.	thí nghiệm, thử nghiệm
+B1	Xã hội và cộng đồng	community	n.	cộng đồng
+B1	Xã hội và cộng đồng	society	n.	xã hội
+B1	Xã hội và cộng đồng	citizen	n.	công dân
+B1	Xã hội và cộng đồng	government	n.	chính phủ
+B1	Xã hội và cộng đồng	law	n.	luật pháp
+B1	Xã hội và cộng đồng	rule	n.	quy định
+B1	Xã hội và cộng đồng	volunteer	n./v.	tình nguyện viên, tình nguyện
+B1	Xã hội và cộng đồng	charity	n.	tổ chức từ thiện
+B1	Xã hội và cộng đồng	voluntary	adj.	tự nguyện
+B1	Xã hội và cộng đồng	service	n.	dịch vụ
+B1	Xã hội và cộng đồng	public	adj.	công cộng
+B1	Xã hội và cộng đồng	private	adj.	riêng tư, tư nhân
+B1	Xã hội và cộng đồng	support	n./v.	sự hỗ trợ, hỗ trợ
+B1	Xã hội và cộng đồng	poverty	n.	sự nghèo đói
+B1	Xã hội và cộng đồng	homeless	adj.	vô gia cư
+B1	Xã hội và cộng đồng	population	n.	dân số
+B1	Xã hội và cộng đồng	local authority	n.	chính quyền địa phương
+B1	Xã hội và cộng đồng	equality	n.	sự bình đẳng
+B1	Truyền thông và công nghệ	media	n.	truyền thông
+B1	Truyền thông và công nghệ	social media	n.	mạng xã hội
+B1	Truyền thông và công nghệ	news	n.	tin tức
+B1	Truyền thông và công nghệ	article	n.	bài báo
+B1	Truyền thông và công nghệ	report	n./v.	bản tin, báo cáo
+B1	Truyền thông và công nghệ	advertisement	n.	quảng cáo
+B1	Truyền thông và công nghệ	advertise	v.	quảng cáo
+B1	Truyền thông và công nghệ	audience	n.	khán giả
+B1	Truyền thông và công nghệ	broadcast	n./v.	chương trình phát sóng, phát sóng
+B1	Truyền thông và công nghệ	device	n.	thiết bị
+B1	Truyền thông và công nghệ	technology	n.	công nghệ
+B1	Truyền thông và công nghệ	digital	adj.	kỹ thuật số
+B1	Truyền thông và công nghệ	access	n./v.	quyền truy cập, truy cập
+B1	Truyền thông và công nghệ	privacy	n.	quyền riêng tư
+B1	Truyền thông và công nghệ	personal information	n.	thông tin cá nhân
+B1	Truyền thông và công nghệ	software	n.	phần mềm
+B1	Truyền thông và công nghệ	user	n.	người dùng
+B1	Truyền thông và công nghệ	update	n./v.	bản cập nhật, cập nhật
+B1	Sức khỏe và lối sống	lifestyle	n.	lối sống
+B1	Sức khỏe và lối sống	diet	n.	chế độ ăn
+B1	Sức khỏe và lối sống	balanced	adj.	cân bằng
+B1	Sức khỏe và lối sống	balanced diet	n.	chế độ ăn cân bằng
+B1	Sức khỏe và lối sống	regular	adj.	đều đặn
+B1	Sức khỏe và lối sống	symptom	n.	triệu chứng
+B1	Sức khỏe và lối sống	treatment	n.	sự điều trị
+B1	Sức khỏe và lối sống	medical	adj.	thuộc về y tế
+B1	Sức khỏe và lối sống	recover	v.	hồi phục
+B1	Sức khỏe và lối sống	recovery	n.	sự hồi phục
+B1	Sức khỏe và lối sống	prevent	v.	ngăn ngừa
+B1	Sức khỏe và lối sống	prevention	n.	sự phòng ngừa
+B1	Sức khỏe và lối sống	mental health	n.	sức khỏe tinh thần
+B1	Sức khỏe và lối sống	stress	n./v.	căng thẳng, gây áp lực
+B1	Sức khỏe và lối sống	relax	v.	thư giãn
+B1	Sức khỏe và lối sống	relaxation	n.	sự thư giãn
+B1	Sức khỏe và lối sống	habit	n.	thói quen
+B1	Sức khỏe và lối sống	active	adj.	năng động
+B1	Tiền bạc và tiêu dùng	income	n.	thu nhập
+B1	Tiền bạc và tiêu dùng	budget	n./v.	ngân sách, lập ngân sách
+B1	Tiền bạc và tiêu dùng	bill	n.	hóa đơn
+B1	Tiền bạc và tiêu dùng	debt	n.	khoản nợ
+B1	Tiền bạc và tiêu dùng	owe	v.	nợ
+B1	Tiền bạc và tiêu dùng	payment	n.	khoản thanh toán
+B1	Tiền bạc và tiêu dùng	pay	v.	trả tiền
+B1	Tiền bạc và tiêu dùng	value	n.	giá trị
+B1	Tiền bạc và tiêu dùng	valuable	adj.	có giá trị
+B1	Tiền bạc và tiêu dùng	wasteful	adj.	hoang phí
+B1	Tiền bạc và tiêu dùng	consumer	n.	người tiêu dùng
+B1	Tiền bạc và tiêu dùng	product	n.	sản phẩm
+B1	Tiền bạc và tiêu dùng	quality	n.	chất lượng
+B1	Tiền bạc và tiêu dùng	brand	n.	thương hiệu
+B1	Tiền bạc và tiêu dùng	compare	v.	so sánh
+B1	Tiền bạc và tiêu dùng	comparison	n.	sự so sánh
+B1	Tiền bạc và tiêu dùng	purchase	n./v.	món hàng đã mua, mua
+B1	Tiền bạc và tiêu dùng	refund	n./v.	tiền hoàn lại, hoàn tiền
+B1	Luật pháp và an toàn	crime	n.	tội phạm
+B1	Luật pháp và an toàn	criminal	n./adj.	tội phạm, thuộc tội phạm
+B1	Luật pháp và an toàn	police officer	n.	cảnh sát
+B1	Luật pháp và an toàn	victim	n.	nạn nhân
+B1	Luật pháp và an toàn	witness	n./v.	nhân chứng, chứng kiến
+B1	Luật pháp và an toàn	steal	v.	đánh cắp
+B1	Luật pháp và an toàn	theft	n.	vụ trộm
+B1	Luật pháp và an toàn	rob	v.	cướp
+B1	Luật pháp và an toàn	robbery	n.	vụ cướp
+B1	Luật pháp và an toàn	arrest	v./n.	bắt giữ, sự bắt giữ
+B1	Luật pháp và an toàn	court	n.	tòa án
+B1	Luật pháp và an toàn	judge	n.	thẩm phán
+B1	Luật pháp và an toàn	punishment	n.	hình phạt
+B1	Luật pháp và an toàn	danger	n.	sự nguy hiểm
+B1	Luật pháp và an toàn	dangerous	adj.	nguy hiểm
+B1	Luật pháp và an toàn	safety	n.	sự an toàn
+B1	Luật pháp và an toàn	safe	adj.	an toàn
+B1	Luật pháp và an toàn	emergency	n.	tình huống khẩn cấp
+B1	Động từ và ý tưởng trừu tượng	cause	n./v.	nguyên nhân, gây ra
+B1	Động từ và ý tưởng trừu tượng	effect	n.	ảnh hưởng, kết quả
+B1	Động từ và ý tưởng trừu tượng	reason	n.	lý do
+B1	Động từ và ý tưởng trừu tượng	result	n./v.	kết quả, dẫn đến
+B1	Động từ và ý tưởng trừu tượng	purpose	n.	mục đích
+B1	Động từ và ý tưởng trừu tượng	decision	n.	quyết định
+B1	Động từ và ý tưởng trừu tượng	decide	v.	quyết định
+B1	Động từ và ý tưởng trừu tượng	choice	n.	sự lựa chọn
+B1	Động từ và ý tưởng trừu tượng	choose	v.	lựa chọn
+B1	Động từ và ý tưởng trừu tượng	opportunity	n.	cơ hội
+B1	Động từ và ý tưởng trừu tượng	challenge	n./v.	thách thức, thử thách
+B1	Động từ và ý tưởng trừu tượng	solve	v.	giải quyết
+B1	Động từ và ý tưởng trừu tượng	solution	n.	giải pháp
+B1	Động từ và ý tưởng trừu tượng	consider	v.	cân nhắc
+B1	Động từ và ý tưởng trừu tượng	expect	v.	mong đợi
+B1	Động từ và ý tưởng trừu tượng	avoid	v.	tránh
+B1	Động từ và ý tưởng trừu tượng	manage	v.	xoay xở, quản lý
+B1	Động từ và ý tưởng trừu tượng	allow	v.	cho phép
+B1	Liên từ và cụm từ	although	conj.	mặc dù
+B1	Liên từ và cụm từ	however	adv.	tuy nhiên
+B1	Liên từ và cụm từ	therefore	adv.	vì vậy
+B1	Liên từ và cụm từ	instead	adv.	thay vào đó
+B1	Liên từ và cụm từ	as a result	phr.	do đó, kết quả là
+B1	Liên từ và cụm từ	for example	phr.	ví dụ
+B1	Liên từ và cụm từ	in addition	phr.	ngoài ra
+B1	Liên từ và cụm từ	at least	phr.	ít nhất
+B1	Liên từ và cụm từ	in fact	phr.	thực ra
+B1	Liên từ và cụm từ	on the other hand	phr.	mặt khác
+B1	Liên từ và cụm từ	as soon as	conj.	ngay khi
+B1	Liên từ và cụm từ	even though	conj.	mặc dù
+B1	Liên từ và cụm từ	because of	prep.	bởi vì
+B1	Liên từ và cụm từ	according to	prep.	theo như
+B1	Liên từ và cụm từ	in my opinion	phr.	theo ý kiến của tôi
+B1	Liên từ và cụm từ	make a decision	phr.	đưa ra quyết định
+B1	Liên từ và cụm từ	take part in	phr.	tham gia vào
+B1	Liên từ và cụm từ	look forward to	phr.	mong chờ`;
+
+/* ---- Cấp độ (CEFR) & Chủ đề ---- */
+function levelRank(l) { const i = LEVELS.indexOf(l); return i < 0 ? 99 : i; }
+function normLevel(v) { const s = String(v || "").trim().toUpperCase(); return LEVELS.includes(s) ? s : ""; }
+function normTyping(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function renderLevelBadge(level) {
+  const lv = normLevel(level);
+  return lv ? `<span class="lvl-badge lvl-${lv}">${lv}</span>` : `<span class="lvl-badge lvl-NONE">Khác</span>`;
+}
+function normalizeWord(w, fallbackIdx = 0) {
+  const word = String(w.word || "").trim();
+  const topic = String(w.topic || w.deck || "Chung").trim() || "Chung";
+  return {
+    id: w.id || ("w_" + Date.now() + "_" + fallbackIdx + "_" + Math.random().toString(36).slice(2,6)),
+    word,
+    syllables: w.syllables || autoSyllables(word),
+    ipa: w.ipa || "",
+    pos: String(w.pos || "").trim(),
+    meaning: String(w.meaning || "").trim(),
+    example: w.example || "",
+    exampleVi: w.exampleVi || "",
+    level: normLevel(w.level),
+    topic,
+    deck: topic,
+    note: w.note || "",
+    stars: Number(w.stars) || 0,
+    wrongCount: Number(w.wrongCount) || 0,
+    nextReviewDate: w.nextReviewDate || null,
+    learnedDate: w.learnedDate || null
+  };
+}
+function buildBuiltinWords() {
+  const lines = BUILTIN_A1_B1_TSV.trim().split(/\r?\n/).filter(Boolean);
+  const out = [];
+  lines.forEach((line, i) => {
+    const p = line.split("\t");
+    if (p.length < 5) return;
+    if (i === 0 && /cấp độ|level/i.test(p[0])) return;
+    const [lv, tp, en, pos, vi] = p.map(x => x.trim());
+    const rich = RICH_META_MAP[en.toLowerCase()] || {};
+    out.push(normalizeWord({
+      id: "cefr_" + (i + 1),
+      level: lv,
+      topic: tp,
+      word: en,
+      pos,
+      meaning: vi,
+      syllables: rich.syllables || autoSyllables(en),
+      ipa: rich.ipa || "",
+      example: rich.example || "",
+      exampleVi: rich.exampleVi || ""
+    }, i));
+  });
+  return out;
+}
 
 /* ============================================================================
    2. STATE & PERSISTENCE
    ============================================================================ */
-let state = loadState();
 let currentTab = "learn";
-let vocabFilterDeck = "ALL";
+let vocabFilterLevel = "ALL";
+let vocabFilterTopic = "ALL";
 let vocabSearch = "";
+let vocabViewMode = "grouped"; // "grouped" | "list"
+let vocabListLimit = 60;
+const expandedTopics = new Set();
 let practiceSource = "ALL";
+let practiceTopic = "ALL";
 let srsSelectedMode = "smart";
+let state = loadState();
+
+function getLevelsInStore() { return LEVELS.filter(l => state.words.some(w => w.level === l)); }
+function countLevel(l) { return state.words.filter(w => l === "NONE" ? !w.level : w.level === l).length; }
+function matchLevel(w, l) {
+  if (!l || l === "ALL") return true;
+  if (l === "WEAK") return w.wrongCount > 0 || w.stars === 1;
+  if (l === "NONE") return !w.level;
+  return w.level === l;
+}
+function getTopics(level) {
+  const m = new Map();
+  state.words.forEach(w => {
+    if (matchLevel(w, level)) {
+      const t = w.topic || "Chung";
+      m.set(t, (m.get(t) || 0) + 1);
+    }
+  });
+  return [...m.entries()];
+}
+function levelOptions(cur, withNone) {
+  const lv = getLevelsInStore().map(l => `<option value="${l}" ${cur===l?"selected":""}>🎓 ${l} (${countLevel(l)})</option>`).join("");
+  const none = withNone && countLevel("NONE") ? `<option value="NONE" ${cur==="NONE"?"selected":""}>❓ Chưa phân loại (${countLevel("NONE")})</option>` : "";
+  return `<option value="ALL" ${cur==="ALL"?"selected":""}>🎓 Tất cả cấp độ (${state.words.length})</option>${lv}${none}`;
+}
+function topicOptions(level, cur) {
+  return `<option value="ALL" ${cur==="ALL"?"selected":""}>🏷️ Tất cả chủ đề</option>` +
+    getTopics(level).map(([t, n]) => `<option value="${escapeHtml(t)}" ${cur===t?"selected":""}>🏷️ ${escapeHtml(t)} (${n})</option>`).join("");
+}
+function refreshTopicDatalist() {
+  const dl = document.getElementById("topicDatalist");
+  if (!dl) return;
+  const topics = [...new Set(state.words.map(w => w.topic).filter(Boolean))];
+  dl.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}">`).join("");
+}
+function setLearnFocus(level, topic) {
+  state.settings.learnLevel = level;
+  state.settings.learnTopic = topic;
+  const today = getTodayStr();
+  delete state.dailyWordIdsByDate[today];
+  if (state.stageDoneByDate[today]) { const d = state.stageDoneByDate[today]; delete d.s1; delete d.s2; delete d.s3; }
+  saveState();
+  renderCurrentTab();
+  showToast("🎯 Đã lập lại lộ trình hôm nay theo lựa chọn mới!");
+}
+function jumpToLearnTopic(level, topic) {
+  state.settings.learnLevel = level || "ALL";
+  state.settings.learnTopic = topic || "ALL";
+  const today = getTodayStr();
+  delete state.dailyWordIdsByDate[today];
+  if (state.stageDoneByDate[today]) { const d = state.stageDoneByDate[today]; delete d.s1; delete d.s2; delete d.s3; }
+  saveState();
+  switchTab("learn");
+  showToast(`🎯 Đã chọn lộ trình: ${level ? level + " • " : ""}${topic}`);
+}
+function jumpToPracticeTopic(level, topic) {
+  practiceSource = level || "ALL";
+  practiceTopic = topic || "ALL";
+  switchTab("practice");
+  showToast(`⚡ Đã chọn luyện tập: ${level ? level + " • " : ""}${topic}`);
+}
 
 function defaultState() {
-  const words = STARTER_WORDS.map((w, i) => ({
-    id: "w_" + (i + 1),
-    word: w.word,
-    syllables: w.syllables || autoSyllables(w.word),
-    ipa: w.ipa || "",
-    pos: w.pos || "",
-    meaning: w.meaning,
-    example: w.example || "",
-    exampleVi: w.exampleVi || "",
-    deck: w.deck || "Chung",
-    note: "",
-    stars: 0,
-    wrongCount: 0,
-    nextReviewDate: null,
-    learnedDate: null
-  }));
+  const words = buildBuiltinWords();
   return {
     words,
+    seededA1B1v1: true,
     xp: 0,
     streak: 0,
     lastStudyDate: null,
@@ -907,7 +1792,9 @@ function defaultState() {
       speechRate: 1.0,
       rolloverHour: 4,
       reviewCap: 15,
-      dailyGoal: 10
+      dailyGoal: 10,
+      learnLevel: "ALL",
+      learnTopic: "ALL"
     }
   };
 }
@@ -918,11 +1805,44 @@ function loadState() {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const def = defaultState();
-    return {
+    const merged = {
       ...def,
       ...parsed,
       settings: { ...def.settings, ...(parsed.settings || {}) }
     };
+    merged.words = Array.isArray(parsed.words) ? parsed.words.map((w, i) => normalizeWord(w, i)) : [];
+
+    // Nâng cấp 1 lần duy nhất sang bộ 670 từ A1-A2-B1 phân cấp độ & chủ đề
+    if (!parsed.seededA1B1v1) {
+      const builtin = buildBuiltinWords();
+      const isUntouchedStarter = merged.words.length === 0 || (
+        merged.words.length <= 40 &&
+        merged.words.every(w => /^w_\d+$/.test(w.id) && w.stars === 0 && w.wrongCount === 0 && !w.note)
+      );
+      if (isUntouchedStarter) {
+        merged.words = builtin;
+        merged.dailyWordIdsByDate = {};
+      } else {
+        const byWord = new Map(builtin.map(b => [b.word.toLowerCase(), b]));
+        const existing = new Set();
+        merged.words.forEach(w => {
+          const k = w.word.toLowerCase();
+          existing.add(k);
+          const hit = byWord.get(k);
+          if (hit && !w.level) {
+            w.level = hit.level;
+            w.topic = hit.topic;
+            w.deck = hit.topic;
+          }
+        });
+        builtin.forEach(b => {
+          if (!existing.has(b.word.toLowerCase())) merged.words.push(b);
+        });
+      }
+      merged.seededA1B1v1 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+    }
+    return merged;
   } catch (e) {
     return defaultState();
   }
@@ -1088,11 +2008,15 @@ function getDailyBatch() {
   const goal = Number(state.settings.dailyGoal) || 10;
   let ids = state.dailyWordIdsByDate[today];
   if (!ids || !ids.length) {
+    // Lọc theo cấp độ / chủ đề đang chọn (nếu có), ưu tiên cấp thấp trước (A1 → C2)
+    const lv = state.settings.learnLevel || "ALL", tp = state.settings.learnTopic || "ALL";
+    let src = state.words.filter(w => matchLevel(w, lv) && (tp === "ALL" || w.topic === tp));
+    if (!src.length) src = state.words;
     // Pick unlearned words first (stars === 0), then lowest stars
-    const unlearned = state.words.filter(w => w.stars === 0);
+    const unlearned = src.filter(w => w.stars === 0).sort((a, b) => levelRank(a.level) - levelRank(b.level));
     const pool = unlearned.length >= goal
       ? unlearned.slice(0, goal)
-      : [...unlearned, ...state.words.filter(w => w.stars > 0).sort((a,b) => a.stars - b.stars)].slice(0, goal);
+      : [...unlearned, ...src.filter(w => w.stars > 0).sort((a,b) => a.stars - b.stars)].slice(0, goal);
     ids = pool.map(w => w.id);
     state.dailyWordIdsByDate[today] = ids;
     saveState();
@@ -1268,6 +2192,12 @@ function renderLearnTab() {
   const todayXP = state.dailyXP[today] || 0;
   const xpPct = Math.min(100, Math.round((todayXP / 100) * 100));
   const rank = getRankInfo();
+  const curLv = state.settings.learnLevel || "ALL";
+  let curTp = state.settings.learnTopic || "ALL";
+  const availTopics = getTopics(curLv).map(x => x[0]);
+  if (curTp !== "ALL" && !availTopics.includes(curTp)) curTp = "ALL";
+  const focusPool = state.words.filter(w => matchLevel(w, curLv) && (curTp === "ALL" || w.topic === curTp));
+  const focusNew = focusPool.filter(w => w.stars === 0).length;
 
   const html = `
     <div class="hero-banner">
@@ -1285,6 +2215,17 @@ function renderLearnTab() {
           ? `<button class="btn btn-warn" onclick="startSRSReview()">⏰ Ôn ${dueCount} từ cũ ngay</button>`
           : `<button class="btn btn-primary" onclick="startJourneyStage(${!doneMap.s1 ? 1 : (!doneMap.s2 ? 2 : 3)})">🚀 Tiếp tục học ngay</button>`}
       </div>
+    </div>
+
+    <div class="focus-bar">
+      <span style="font-size:12px;font-weight:800;color:var(--text-sub);white-space:nowrap">🎯 Lọc lộ trình:</span>
+      <select class="select-field" onchange="setLearnFocus(this.value, 'ALL')">
+        ${levelOptions(curLv, true)}
+      </select>
+      <select class="select-field" onchange="setLearnFocus('${escapeAttr(curLv)}', this.value)">
+        ${topicOptions(curLv, curTp)}
+      </select>
+      <span class="tag tag-blue" style="margin-left:auto">Chưa học: ${focusNew}/${focusPool.length} từ</span>
     </div>
 
     <div class="section-title">
@@ -1362,7 +2303,11 @@ function renderLearnTab() {
 /* --- TAB 2: PRACTICE (9 MODES) --- */
 function renderPracticeTab() {
   const weakCount = getWeakWords().length;
-  const decks = [...new Set(state.words.map(w => w.deck))];
+  const levels = getLevelsInStore();
+  const isSpecial = practiceSource === "TODAY" || practiceSource === "WEAK";
+  const availTopics = isSpecial ? [] : getTopics(practiceSource);
+  if (!isSpecial && practiceTopic !== "ALL" && !availTopics.some(([t]) => t === practiceTopic)) practiceTopic = "ALL";
+  const poolCount = getPracticeWords("spelling").length;
   const modes = [
     { id:"learn3x", icon:"✍️", bg:"var(--primary-soft)", title:"Học từ mới (Gõ 3 lần)", sub:"Xem phiên âm, ví dụ và gõ lại đúng 3 lần khắc sâu mặt chữ." },
     { id:"twoChoice", icon:"🃏", bg:"var(--cyan-soft)", title:"Lật thẻ 2 chọn 1", sub:"Hiện tiếng Việt — chọn 1 từ tiếng Anh đúng giữa 2 thẻ (1 đúng, 1 đảo chữ)." },
@@ -1376,19 +2321,25 @@ function renderPracticeTab() {
   ];
 
   document.getElementById("tab-practice").innerHTML = `
-    <div class="flex-between mb-2" style="flex-wrap:wrap">
-      <div>
-        <h2 style="font-size:20px;font-weight:900">Phòng Luyện Tập (9 Chế Độ)</h2>
-        <div style="font-size:13px;color:var(--text-sub)">Chọn nguồn từ rồi nhảy thẳng vào chế độ bạn muốn cày</div>
-      </div>
-      <select class="select-field" onchange="practiceSource=this.value">
-        <option value="ALL" ${practiceSource==="ALL"?"selected":""}>📚 Toàn bộ kho (${state.words.length} từ)</option>
-        <option value="TODAY" ${practiceSource==="TODAY"?"selected":""}>🎯 10 từ hôm nay</option>
-        <option value="WEAK" ${practiceSource==="WEAK"?"selected":""}>🔥 Chỉ từ yếu (${weakCount} từ)</option>
-        ${decks.map(d => `<option value="DECK:${d}" ${practiceSource==="DECK:"+d?"selected":""}>📂 ${escapeHtml(d)}</option>`).join("")}
-      </select>
+    <div class="mb-2">
+      <h2 style="font-size:20px;font-weight:900">Phòng Luyện Tập (9 Chế Độ)</h2>
+      <div style="font-size:13px;color:var(--text-sub)">Chọn cấp độ và chủ đề bạn muốn cày rồi bấm vào chế độ bên dưới</div>
     </div>
-    <div class="mode-grid mt-3">
+    <div class="focus-bar">
+      <select class="select-field" onchange="practiceSource=this.value;practiceTopic='ALL';renderPracticeTab()">
+        <option value="ALL" ${practiceSource==="ALL"?"selected":""}>📚 Toàn bộ kho (${state.words.length} từ)</option>
+        <option value="TODAY" ${practiceSource==="TODAY"?"selected":""}>🎯 Lộ trình hôm nay (${getDailyBatch().length} từ)</option>
+        <option value="WEAK" ${practiceSource==="WEAK"?"selected":""}>🔥 Chỉ từ yếu (${weakCount} từ)</option>
+        ${levels.map(l => `<option value="${l}" ${practiceSource===l?"selected":""}>🎓 Cấp độ ${l} (${countLevel(l)} từ)</option>`).join("")}
+        ${countLevel("NONE") ? `<option value="NONE" ${practiceSource==="NONE"?"selected":""}>❓ Chưa phân loại (${countLevel("NONE")} từ)</option>` : ""}
+      </select>
+      ${!isSpecial ? `
+      <select class="select-field" onchange="practiceTopic=this.value;renderPracticeTab()">
+        ${topicOptions(practiceSource, practiceTopic)}
+      </select>` : ""}
+      <span class="tag tag-green" style="margin-left:auto">Đang chọn: ${poolCount} từ</span>
+    </div>
+    <div class="mode-grid mt-2">
       ${modes.map(m => `
         <button class="mode-card" onclick="launchPracticeMode('${m.id}')">
           <div class="mode-icon" style="background:${m.bg}">${m.icon}</div>
@@ -1400,21 +2351,42 @@ function renderPracticeTab() {
   `;
 }
 
-/* --- TAB 3: VOCAB LIBRARY --- */
-function renderVocabTab() {
-  const decks = [...new Set(state.words.map(w => w.deck))];
-  const filtered = state.words.filter(w => {
-    const okDeck = vocabFilterDeck === "ALL" || (vocabFilterDeck === "WEAK" ? (w.wrongCount > 0 || w.stars === 1) : w.deck === vocabFilterDeck);
-    const q = vocabSearch.trim().toLowerCase();
-    const okSearch = !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q);
-    return okDeck && okSearch;
+/* --- TAB 3: VOCAB LIBRARY (LEVELS + TOPICS) --- */
+function getFilteredVocabWords() {
+  const q = vocabSearch.trim().toLowerCase();
+  return state.words.filter(w => {
+    if (!matchLevel(w, vocabFilterLevel)) return false;
+    if (vocabFilterTopic !== "ALL" && w.topic !== vocabFilterTopic) return false;
+    if (!q) return true;
+    return w.word.toLowerCase().includes(q)
+      || w.meaning.toLowerCase().includes(q)
+      || (w.topic && w.topic.toLowerCase().includes(q))
+      || (w.level && w.level.toLowerCase() === q);
   });
+}
+
+function toggleTopicGroup(key) {
+  if (expandedTopics.has(key)) expandedTopics.delete(key);
+  else expandedTopics.add(key);
+  renderVocabListOnly();
+}
+
+function renderVocabTab() {
+  const levels = getLevelsInStore();
+  const weakCount = getWeakWords().length;
+  const noneCount = countLevel("NONE");
+  const availTopics = getTopics(vocabFilterLevel);
+  if (vocabFilterTopic !== "ALL" && !availTopics.some(([t]) => t === vocabFilterTopic)) {
+    vocabFilterTopic = "ALL";
+  }
+  const totalTopics = new Set(state.words.map(w => (w.level || "") + "||" + w.topic)).size;
+  const filtered = getFilteredVocabWords();
 
   document.getElementById("tab-vocab").innerHTML = `
     <div class="flex-between mb-2" style="flex-wrap:wrap">
       <div>
-        <h2 style="font-size:20px;font-weight:900">Kho Từ Vựng (${state.words.length} từ)</h2>
-        <div style="font-size:13px;color:var(--text-sub)">Nạp từ file Excel (.xlsx), CSV, TXT hoặc thêm tay hoàn toàn offline</div>
+        <h2 style="font-size:20px;font-weight:900">Kho Từ Vựng (${state.words.length} từ • ${totalTopics} chủ đề)</h2>
+        <div style="font-size:13px;color:var(--text-sub)">Phân loại theo cấp độ CEFR (A1–C2) và chia theo từng chủ đề</div>
       </div>
       <div class="flex-row" style="gap:8px;flex-wrap:wrap">
         ${state.words.length ? `<button class="btn btn-danger btn-sm" onclick="deleteAllWords()">🗑️ Xóa tất cả</button>` : ""}
@@ -1422,35 +2394,105 @@ function renderVocabTab() {
       </div>
     </div>
 
-    <div class="toolbar">
-      <input class="input-field" style="flex:1;min-width:180px" placeholder="🔍 Tìm từ tiếng Anh hoặc nghĩa..." value="${escapeHtml(vocabSearch)}" oninput="vocabSearch=this.value;renderVocabListOnly()">
-      <select class="select-field" onchange="vocabFilterDeck=this.value;renderVocabTab()">
-        <option value="ALL" ${vocabFilterDeck==="ALL"?"selected":""}>Tất cả bộ (${state.words.length})</option>
-        <option value="WEAK" ${vocabFilterDeck==="WEAK"?"selected":""}>🔥 Từ hay quên (${getWeakWords().length})</option>
-        ${decks.map(d => `<option value="${escapeHtml(d)}" ${vocabFilterDeck===d?"selected":""}>📂 ${escapeHtml(d)}</option>`).join("")}
-      </select>
+    ${state.words.length ? `
+    <div class="level-bar">
+      <button class="level-chip ${vocabFilterLevel==="ALL"?"active":""}" onclick="vocabFilterLevel='ALL';vocabFilterTopic='ALL';vocabListLimit=60;renderVocabTab()">Tất cả (${state.words.length})</button>
+      ${levels.map(l => `<button class="level-chip chip-${l} ${vocabFilterLevel===l?"active":""}" onclick="vocabFilterLevel='${l}';vocabFilterTopic='ALL';vocabListLimit=60;renderVocabTab()">${l} (${countLevel(l)})</button>`).join("")}
+      ${noneCount ? `<button class="level-chip ${vocabFilterLevel==="NONE"?"active":""}" onclick="vocabFilterLevel='NONE';vocabFilterTopic='ALL';vocabListLimit=60;renderVocabTab()">Khác (${noneCount})</button>` : ""}
+      ${weakCount ? `<button class="level-chip ${vocabFilterLevel==="WEAK"?"active":""}" onclick="vocabFilterLevel='WEAK';vocabFilterTopic='ALL';vocabListLimit=60;renderVocabTab()">🔥 Hay quên (${weakCount})</button>` : ""}
     </div>
 
-    <div id="vocabListContainer" class="vocab-list">${renderVocabRows(filtered)}</div>
+    <div class="toolbar">
+      <input class="input-field" style="flex:1;min-width:180px" placeholder="🔍 Tìm từ, nghĩa hoặc tên chủ đề..." value="${escapeHtml(vocabSearch)}" oninput="vocabSearch=this.value;vocabListLimit=60;renderVocabListOnly()">
+      <select class="select-field" onchange="vocabFilterTopic=this.value;vocabListLimit=60;renderVocabTab()">
+        ${topicOptions(vocabFilterLevel, vocabFilterTopic)}
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="vocabViewMode=vocabViewMode==='grouped'?'list':'grouped';renderVocabTab()" title="Đổi kiểu hiển thị">
+        ${vocabViewMode === "grouped" ? "📂 Chia chủ đề" : "📋 Danh sách"}
+      </button>
+    </div>` : ""}
+
+    <div id="vocabListContainer">${renderVocabContent(filtered)}</div>
   `;
 }
 
 function renderVocabListOnly() {
-  const filtered = state.words.filter(w => {
-    const okDeck = vocabFilterDeck === "ALL" || (vocabFilterDeck === "WEAK" ? (w.wrongCount > 0 || w.stars === 1) : w.deck === vocabFilterDeck);
-    const q = vocabSearch.trim().toLowerCase();
-    return okDeck && (!q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q));
+  const el = document.getElementById("vocabListContainer");
+  if (el) el.innerHTML = renderVocabContent(getFilteredVocabWords());
+}
+
+function renderVocabContent(list) {
+  if (!state.words.length) {
+    return `
+      <div class="card" style="text-align:center;padding:34px 18px">
+        <div style="font-size:38px;margin-bottom:8px">📚</div>
+        <div style="font-weight:800;font-size:16px;margin-bottom:6px">Kho từ vựng đang trống</div>
+        <div style="font-size:13px;color:var(--text-sub);margin-bottom:16px">Bạn có thể nạp file Excel/CSV/dán danh sách từ mới, hoặc khôi phục bộ 670 từ A1–A2–B1 có sẵn.</div>
+        <div class="flex-row" style="justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="openModal('importModal')">+ Thêm / Nạp file từ</button>
+          <button class="btn btn-success btn-sm" onclick="loadBuiltinA1B1()">📚 Nạp bộ A1–A2–B1 (670 từ)</button>
+        </div>
+      </div>`;
+  }
+  if (!list.length) {
+    return `<div class="card" style="text-align:center;color:var(--text-sub);padding:32px">Không tìm thấy từ nào phù hợp.</div>`;
+  }
+
+  if (vocabViewMode === "list") {
+    const visible = list.slice(0, vocabListLimit);
+    return `
+      <div class="vocab-list">${renderVocabRows(visible)}</div>
+      ${list.length > vocabListLimit ? `
+        <button class="btn btn-ghost btn-block mt-3" onclick="vocabListLimit+=80;renderVocabListOnly()">
+          Xem thêm (${list.length - vocabListLimit} từ còn lại)
+        </button>` : ""}`;
+  }
+
+  // Grouped by Level -> Topic
+  const groupMap = new Map();
+  list.forEach(w => {
+    const lv = w.level || "";
+    const tp = w.topic || "Chung";
+    const key = lv + "||" + tp;
+    if (!groupMap.has(key)) groupMap.set(key, { key, level: lv, topic: tp, words: [] });
+    groupMap.get(key).words.push(w);
   });
-  document.getElementById("vocabListContainer").innerHTML = renderVocabRows(filtered);
+  const groups = [...groupMap.values()].sort((a, b) => levelRank(a.level) - levelRank(b.level));
+  const forceOpen = groups.length === 1 || vocabSearch.trim().length > 0;
+
+  return groups.map(g => {
+    const isOpen = forceOpen || expandedTopics.has(g.key);
+    const learned = g.words.filter(w => w.stars >= 1).length;
+    const mastered = g.words.filter(w => w.stars >= 4).length;
+    const preview = g.words.slice(0, 5).map(w => w.word).join(" · ") + (g.words.length > 5 ? " …" : "");
+    return `
+      <div class="topic-group ${isOpen ? "open" : ""}">
+        <div class="topic-head" onclick="toggleTopicGroup('${escapeAttr(g.key)}')">
+          <div class="topic-head-left">
+            ${renderLevelBadge(g.level)}
+            <span class="topic-title">${escapeHtml(g.topic)}</span>
+            <span class="topic-meta">(${g.words.length} từ${learned ? ` • ${mastered} vững` : ""})</span>
+            ${!isOpen ? `<div style="width:100%;font-size:12px;color:var(--text-muted);margin-top:2px">${escapeHtml(preview)}</div>` : ""}
+          </div>
+          <div class="topic-actions" onclick="event.stopPropagation()">
+            <button class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:12px" onclick="jumpToLearnTopic('${escapeAttr(g.level || "ALL")}','${escapeAttr(g.topic)}')" title="Đặt làm lộ trình học hôm nay">🎯 Học</button>
+            <button class="btn btn-ghost btn-sm" style="padding:5px 10px;font-size:12px" onclick="jumpToPracticeTopic('${escapeAttr(g.level || "ALL")}','${escapeAttr(g.topic)}')" title="Luyện riêng chủ đề này">⚡ Luyện</button>
+            <button class="icon-btn topic-chev" style="width:28px;height:28px" onclick="toggleTopicGroup('${escapeAttr(g.key)}')" title="Mở / Thu gọn">▼</button>
+          </div>
+        </div>
+        ${isOpen ? `<div class="topic-body">${renderVocabRows(g.words)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
 }
 
 function renderVocabRows(list) {
-  if (!list.length) return `<div class="card" style="text-align:center;color:var(--text-sub);padding:32px">Không tìm thấy từ nào phù hợp.</div>`;
   return list.map(w => `
     <div class="vocab-row">
       <div style="flex:1;min-width:0">
         <div class="vocab-word">
           <span>${escapeHtml(w.word)}</span>
+          ${renderLevelBadge(w.level)}
           ${w.pos ? `<span class="tag">${escapeHtml(w.pos)}</span>` : ""}
           ${w.ipa ? `<span class="vocab-ipa">${escapeHtml(w.ipa)}</span>` : ""}
           ${w.wrongCount > 0 ? `<span class="tag tag-red">Sai ${w.wrongCount}</span>` : ""}
@@ -1460,13 +2502,13 @@ function renderVocabRows(list) {
         ${w.note ? `<div style="font-size:12px;color:var(--warn);margin-top:4px">💡 ${escapeHtml(w.note)}</div>` : ""}
         <div class="flex-row mt-2" style="gap:8px;flex-wrap:wrap">
           ${renderStars(w.stars)}
-          <span class="tag">${escapeHtml(w.deck)}</span>
+          <span class="tag">🏷️ ${escapeHtml(w.topic)}</span>
           ${w.nextReviewDate ? `<span style="font-size:11px;color:var(--text-muted)">Ôn lại: ${w.nextReviewDate}</span>` : `<span style="font-size:11px;color:var(--text-muted)">Chưa học</span>`}
         </div>
       </div>
       <div class="flex-row" style="gap:6px">
         <button class="icon-btn" onclick="speakText('${escapeAttr(w.word)}')" title="Nghe phát âm">🔊</button>
-        <button class="icon-btn" onclick="openNoteModal('${w.id}')" title="Ghi chú mẹo nhớ">✏️</button>
+        <button class="icon-btn" onclick="openNoteModal('${w.id}')" title="Sửa cấp độ, chủ đề & mẹo nhớ">✏️</button>
         <button class="icon-btn" onclick="deleteWord('${w.id}')" title="Xóa từ">🗑️</button>
       </div>
     </div>
@@ -1530,6 +2572,30 @@ function renderStatsTab() {
           </div>
         `).join("")}
       </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="section-title"><span>🎓 Tiến độ theo Cấp độ (CEFR)</span></div>
+      ${(() => {
+        const lvs = [...getLevelsInStore(), ...(countLevel("NONE") ? ["NONE"] : [])];
+        if (!lvs.length) return `<div style="font-size:13px;color:var(--text-muted)">Chưa có từ nào trong kho.</div>`;
+        return lvs.map(lv => {
+          const arr = state.words.filter(w => matchLevel(w, lv));
+          const learned = arr.filter(w => w.stars >= 1).length;
+          const mast = arr.filter(w => w.stars >= 4).length;
+          const pct = arr.length ? Math.round((learned / arr.length) * 100) : 0;
+          const topicCnt = new Set(arr.map(w => w.topic)).size;
+          return `
+            <div class="mb-2">
+              <div class="flex-between" style="font-size:13px;margin-bottom:4px">
+                <div class="flex-row" style="gap:6px">${renderLevelBadge(lv === "NONE" ? "" : lv)} <strong>${topicCnt} chủ đề</strong></div>
+                <span style="color:var(--text-sub);font-weight:700">${learned}/${arr.length} đã học • ${mast} vững</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      })()}
     </div>
 
     <div class="card mt-3">
@@ -1617,11 +2683,7 @@ function getPracticeWords(modeId) {
   if (modeId === "boss") return getWeakWords();
   if (practiceSource === "TODAY") return getDailyBatch();
   if (practiceSource === "WEAK") return getWeakWords();
-  if (practiceSource.startsWith("DECK:")) {
-    const d = practiceSource.slice(5);
-    return state.words.filter(w => w.deck === d);
-  }
-  return [...state.words];
+  return state.words.filter(w => matchLevel(w, practiceSource) && (practiceTopic === "ALL" || w.topic === practiceTopic));
 }
 
 function launchPracticeMode(modeId) {
@@ -1740,8 +2802,10 @@ function renderLearn3x(w) {
   document.getElementById("arenaBody").innerHTML = `
     <div class="arena-center">
       <div class="learn-card">
-        <div class="flex-row" style="justify-content:center;gap:8px;margin-bottom:8px">
+        <div class="flex-row" style="justify-content:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
           <span class="tag tag-blue">Học từ mới • Gõ lại 3 lần</span>
+          ${w.level ? renderLevelBadge(w.level) : ""}
+          ${w.topic ? `<span class="tag">🏷️ ${escapeHtml(w.topic)}</span>` : ""}
           ${w.pos ? `<span class="tag">(${escapeHtml(w.pos)})</span>` : ""}
         </div>
         <div class="learn-word">${escapeHtml(w.word)}</div>
@@ -1790,10 +2854,10 @@ function handleLearn3xInput(val) {
   renderCharSlots("learnSlots", target, typed, true);
 
   const inp = document.getElementById("learnInput");
-  const isPrefixOk = target.toLowerCase().startsWith(typed.toLowerCase());
+  const isPrefixOk = normTyping(target).startsWith(normTyping(typed));
   inp.classList.toggle("input-err", typed.length > 0 && !isPrefixOk);
 
-  if (typed.toLowerCase() === target.toLowerCase()) {
+  if (normTyping(typed) === normTyping(target)) {
     session.locked = true;
     session.rep++;
     inp.classList.remove("input-err");
@@ -1859,7 +2923,7 @@ function renderTwoChoice(w) {
       <div class="prompt-box">
         <div class="prompt-label">🃏 Lật thẻ 2 chọn 1 — Chọn từ viết ĐÚNG chính tả</div>
         <div class="prompt-main">${escapeHtml(w.meaning)}</div>
-        <div class="prompt-sub">${w.pos ? `Loại từ: (${escapeHtml(w.pos)})` : ""} ${w.ipa ? `• ${escapeHtml(w.ipa)}` : ""}</div>
+        <div class="prompt-sub">${w.level ? `${renderLevelBadge(w.level)} ` : ""}${w.topic ? `🏷️ ${escapeHtml(w.topic)} • ` : ""}${w.pos ? `(${escapeHtml(w.pos)})` : ""} ${w.ipa ? `• ${escapeHtml(w.ipa)}` : ""}</div>
       </div>
 
       <div id="twoChoiceFeedback" style="text-align:center;min-height:24px;font-size:14px;font-weight:700"></div>
@@ -1920,8 +2984,8 @@ function pickTwoChoice(idx) {
 
 /* --- MODE C: MCQ 10s (MUST SELECT RIGHT ANSWER TO PROCEED) --- */
 function renderMCQ(w) {
-  const distractors = shuffle(state.words.filter(x => x.id !== w.id)).slice(0, 3);
   const askEnToVi = Math.random() < 0.45;
+  const distractors = shuffle(state.words.filter(x => x.id !== w.id && (askEnToVi ? x.meaning.toLowerCase() !== w.meaning.toLowerCase() : x.word.toLowerCase() !== w.word.toLowerCase()))).slice(0, 3);
   const options = shuffle([
     { text: askEnToVi ? w.meaning : w.word, isRight: true },
     ...distractors.map(d => ({ text: askEnToVi ? d.meaning : d.word, isRight: false }))
@@ -2082,7 +3146,7 @@ function renderCharSlots(containerId, target, typed, showGhost) {
     let display = showGhost ? `<span style="opacity:.22">${escapeHtml(tCh)}</span>` : "";
     if (tCh === " ") cls += " space-slot";
     if (uCh !== undefined) {
-      if (uCh.toLowerCase() === tCh.toLowerCase()) {
+      if (normTyping(uCh) === normTyping(tCh)) {
         cls += " ok";
         display = escapeHtml(uCh);
       } else {
@@ -2108,7 +3172,7 @@ function handleAutoTyping(val) {
   const fb = document.getElementById("typeFeedback");
   const lastIdx = typed.length - 1;
 
-  if (lastIdx >= 0 && lastIdx < target.length && typed[lastIdx].toLowerCase() !== target[lastIdx].toLowerCase()) {
+  if (lastIdx >= 0 && lastIdx < target.length && normTyping(typed[lastIdx]) !== normTyping(target[lastIdx])) {
     inp.classList.add("input-err");
     if (!session.typingHadError) {
       session.typingHadError = true;
@@ -2126,7 +3190,7 @@ function handleAutoTyping(val) {
   }
 
   // AUTO-COMPLETE ON EXACT MATCH (NO CHECK BUTTON NEEDED!)
-  if (typed.toLowerCase() === target.toLowerCase()) {
+  if (normTyping(typed) === normTyping(target)) {
     session.locked = true;
     inp.classList.remove("input-err");
     inp.classList.add("input-ok");
@@ -2157,7 +3221,7 @@ function giveTypingHint() {
   if (!inp) return;
   const cur = inp.value;
   let matchLen = 0;
-  while (matchLen < cur.length && matchLen < w.word.length && cur[matchLen].toLowerCase() === w.word[matchLen].toLowerCase()) {
+  while (matchLen < cur.length && matchLen < w.word.length && normTyping(cur[matchLen]) === normTyping(w.word[matchLen])) {
     matchLen++;
   }
   const nextVal = w.word.slice(0, Math.min(w.word.length, matchLen + 1));
@@ -2201,7 +3265,7 @@ function openSpeedRun(pool) {
 function nextSpeedQuestion() {
   if (!session) return;
   const w = session.pool[Math.floor(Math.random() * session.pool.length)];
-  const distractors = shuffle(state.words.filter(x => x.id !== w.id)).slice(0, 3);
+  const distractors = shuffle(state.words.filter(x => x.id !== w.id && x.meaning.toLowerCase() !== w.meaning.toLowerCase())).slice(0, 3);
   const options = shuffle([
     { text: w.word, isRight: true },
     ...distractors.map(d => ({ text: d.word, isRight: false }))
@@ -2384,54 +3448,142 @@ function saveSingleWord() {
   const word = document.getElementById("fWord").value.trim();
   const meaning = document.getElementById("fMeaning").value.trim();
   if (!word || !meaning) return showToast("Vui lòng nhập đủ Từ tiếng Anh và Nghĩa tiếng Việt!");
+  const topic = document.getElementById("fDeck").value.trim() || "Từ của tôi";
   addWordsToStore([{
     word, meaning,
+    level: document.getElementById("fLevel").value,
     ipa: document.getElementById("fIpa").value.trim(),
     pos: document.getElementById("fPos").value,
-    deck: document.getElementById("fDeck").value.trim() || "Từ của tôi",
+    topic,
+    deck: topic,
     example: document.getElementById("fEx").value.trim(),
     exampleVi: document.getElementById("fExVi").value.trim()
-  }]);
+  }], true);
   ["fWord","fMeaning","fIpa","fEx","fExVi"].forEach(id => document.getElementById(id).value = "");
   closeModal("importModal");
 }
 
-function addWordsToStore(items) {
+function addWordsToStore(items, prepend = false) {
   const existing = new Set(state.words.map(w => w.word.toLowerCase()));
-  let added = 0;
-  items.forEach(item => {
-    const cleanW = (item.word || "").trim();
-    const cleanM = (item.meaning || "").trim();
+  const toAdd = [];
+  items.forEach((item, idx) => {
+    const cleanW = String(item.word || "").trim();
+    const cleanM = String(item.meaning || "").trim();
     if (!cleanW || !cleanM || existing.has(cleanW.toLowerCase())) return;
     existing.add(cleanW.toLowerCase());
-    state.words.unshift({
-      id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+    const rich = RICH_META_MAP[cleanW.toLowerCase()] || {};
+    toAdd.push(normalizeWord({
       word: cleanW,
-      syllables: autoSyllables(cleanW),
-      ipa: item.ipa || "",
+      syllables: item.syllables || rich.syllables || autoSyllables(cleanW),
+      ipa: item.ipa || rich.ipa || "",
       pos: item.pos || "",
       meaning: cleanM,
-      example: item.example || "",
-      exampleVi: item.exampleVi || "",
-      deck: item.deck || "Bộ từ mới nạp",
-      note: "",
-      stars: 0,
-      wrongCount: 0,
-      nextReviewDate: null,
-      learnedDate: null
-    });
-    added++;
+      example: item.example || rich.example || "",
+      exampleVi: item.exampleVi || rich.exampleVi || "",
+      level: item.level || "",
+      topic: item.topic || item.deck || "Bộ từ mới nạp"
+    }, idx));
   });
-  // Refresh today's batch if needed
+  if (toAdd.length) {
+    if (prepend) state.words.unshift(...toAdd);
+    else state.words.push(...toAdd);
+    const today = getTodayStr();
+    if (!state.dailyWordIdsByDate[today] || !state.dailyWordIdsByDate[today].length) {
+      delete state.dailyWordIdsByDate[today];
+    }
+  }
   saveState();
   renderCurrentTab();
-  showToast(added ? `✅ Đã nạp thành công ${added} từ mới!` : "Không có từ mới nào được thêm (có thể bị trùng).");
+  showToast(toAdd.length ? `✅ Đã nạp thành công ${toAdd.length} từ mới!` : "Không có từ mới nào được thêm (có thể bị trùng).");
 }
 
-function parseDelimitedText(text, deckName) {
-  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+function loadBuiltinA1B1() {
+  const builtin = buildBuiltinWords();
+  addWordsToStore(builtin, false);
+  closeModal("importModal");
+}
+
+function parseRowsToItems(rows, defaultTopic, defaultLevel) {
+  if (!rows.length) return [];
+  const cleanRows = rows
+    .map(r => r.map(c => String(c == null ? "" : c).trim().replace(/^"|"$/g, "")))
+    .filter(r => r.filter(Boolean).length >= 2);
+  if (!cleanRows.length) return [];
+
+  // Tự nhận diện dòng tiêu đề (hỗ trợ cả tiếng Việt & tiếng Anh)
+  let startIdx = 0;
+  let colMap = null;
+  const first = cleanRows[0].map(c => c.toLowerCase());
+  const isHeader = first.some(h => /^(cấp độ|level|cefr|chủ đề|topic|english|word|từ vựng|từ loại|tiếng việt|meaning|nghĩa)$/.test(h));
+  if (isHeader) {
+    startIdx = 1;
+    colMap = { level:-1, topic:-1, word:-1, pos:-1, meaning:-1, ipa:-1, example:-1 };
+    first.forEach((h, i) => {
+      if (/^(cấp độ|level|cefr)$/.test(h)) colMap.level = i;
+      else if (/^(chủ đề|topic|deck|bộ từ|nhóm)$/.test(h)) colMap.topic = i;
+      else if (/^(english|word|từ|từ vựng|vocab|vocabulary)$/.test(h)) colMap.word = i;
+      else if (/^(từ loại|loại từ|pos|type)$/.test(h)) colMap.pos = i;
+      else if (/^(tiếng việt|meaning|nghĩa|vietnamese|dịch)$/.test(h)) colMap.meaning = i;
+      else if (/^(ipa|phiên âm|pronunciation)$/.test(h)) colMap.ipa = i;
+      else if (/^(example|ví dụ)$/.test(h)) colMap.example = i;
+    });
+    if (colMap.word < 0 || colMap.meaning < 0) colMap = null;
+  }
+
+  const posRe = /^(n|v|adj|adv|phr|prep|conj|pron|interj|det|num)([./\s]*(n|v|adj|adv|phr|prep|conj))?\.?$/i;
   const items = [];
-  lines.forEach((line, idx) => {
+  for (let i = startIdx; i < cleanRows.length; i++) {
+    const p = cleanRows[i];
+    if (colMap) {
+      const word = p[colMap.word] || "";
+      const meaning = p[colMap.meaning] || "";
+      if (!word || !meaning) continue;
+      items.push({
+        level: normLevel(colMap.level >= 0 ? p[colMap.level] : "") || defaultLevel,
+        topic: (colMap.topic >= 0 ? p[colMap.topic] : "") || defaultTopic,
+        word,
+        pos: colMap.pos >= 0 ? (p[colMap.pos] || "") : "",
+        meaning,
+        ipa: colMap.ipa >= 0 ? (p[colMap.ipa] || "") : "",
+        example: colMap.example >= 0 ? (p[colMap.example] || "") : ""
+      });
+    } else if (p.length >= 5 && normLevel(p[0])) {
+      // Cấp độ | Chủ đề | English | Từ loại | Tiếng Việt [| IPA | Ví dụ]
+      items.push({
+        level: normLevel(p[0]),
+        topic: p[1] || defaultTopic,
+        word: p[2],
+        pos: p[3] || "",
+        meaning: p[4],
+        ipa: p[5] || "",
+        example: p[6] || ""
+      });
+    } else if (p.length === 4 && normLevel(p[0])) {
+      if (posRe.test(p[2])) {
+        items.push({ level: normLevel(p[0]), topic: defaultTopic, word: p[1], pos: p[2], meaning: p[3] });
+      } else {
+        items.push({ level: normLevel(p[0]), topic: p[1] || defaultTopic, word: p[2], pos: "", meaning: p[3] });
+      }
+    } else if (p.length === 3 && normLevel(p[0])) {
+      items.push({ level: normLevel(p[0]), topic: defaultTopic, word: p[1], pos: "", meaning: p[2] });
+    } else {
+      items.push({
+        level: defaultLevel,
+        topic: defaultTopic,
+        word: p[0],
+        meaning: p[1],
+        ipa: p[2] || "",
+        example: p[3] || ""
+      });
+    }
+  }
+  return items;
+}
+
+function parseDelimitedText(text, deckName, defaultLevel = "") {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const rows = [];
+  lines.forEach(line => {
     let parts;
     if (line.includes("\t")) parts = line.split("\t");
     else if (line.includes("|")) parts = line.split("|");
@@ -2439,19 +3591,9 @@ function parseDelimitedText(text, deckName) {
     else if (line.includes(",")) parts = parseCSVLine(line);
     else if (line.includes(":")) parts = line.split(":");
     else return;
-    parts = parts.map(p => p.trim().replace(/^"|"$/g, ""));
-    if (parts.length < 2) return;
-    // Skip header row
-    if (idx === 0 && /^(word|từ|english|vocab)/i.test(parts[0])) return;
-    items.push({
-      word: parts[0],
-      meaning: parts[1],
-      ipa: parts[2] || "",
-      example: parts[3] || "",
-      deck: deckName
-    });
+    if (parts.length >= 2) rows.push(parts);
   });
-  return items;
+  return parseRowsToItems(rows, deckName, normLevel(defaultLevel));
 }
 
 function parseCSVLine(line) {
@@ -2469,9 +3611,10 @@ function parseCSVLine(line) {
 function importBulkText() {
   const txt = document.getElementById("bulkText").value;
   const deck = document.getElementById("bulkDeck").value.trim() || "Bộ từ mới nạp";
-  const items = parseDelimitedText(txt, deck);
-  if (!items.length) return showToast("Không đọc được từ nào. Hãy kiểm tra định dạng mỗi dòng: từ - nghĩa");
-  addWordsToStore(items);
+  const defLv = document.getElementById("bulkLevel").value;
+  const items = parseDelimitedText(txt, deck, defLv);
+  if (!items.length) return showToast("Không đọc được từ nào. Hãy kiểm tra định dạng bảng hoặc từ - nghĩa");
+  addWordsToStore(items, false);
   document.getElementById("bulkText").value = "";
   closeModal("importModal");
 }
@@ -2480,22 +3623,18 @@ async function handleFileUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   const deck = document.getElementById("bulkDeck").value.trim() || file.name.replace(/\.[^.]+$/, "");
+  const defLv = document.getElementById("bulkLevel").value;
   try {
     if (file.name.toLowerCase().endsWith(".xlsx")) {
       const rows = await parseXlsxOffline(await file.arrayBuffer());
-      const items = [];
-      rows.forEach((r, i) => {
-        if (!r[0] || !r[1]) return;
-        if (i === 0 && /^(word|từ|english|vocab)/i.test(String(r[0]).trim())) return;
-        items.push({ word: String(r[0]), meaning: String(r[1]), ipa: String(r[2] || ""), example: String(r[3] || ""), deck });
-      });
-      if (!items.length) showToast("Không tìm thấy dữ liệu ở cột A & B trong file Excel.");
-      else { addWordsToStore(items); closeModal("importModal"); }
+      const items = parseRowsToItems(rows, deck, normLevel(defLv));
+      if (!items.length) showToast("Không tìm thấy dữ liệu từ vựng hợp lệ trong file Excel.");
+      else { addWordsToStore(items, false); closeModal("importModal"); }
     } else {
       const txt = await file.text();
-      const items = parseDelimitedText(txt, deck);
-      if (!items.length) showToast("File không đúng định dạng cột Từ, Nghĩa.");
-      else { addWordsToStore(items); closeModal("importModal"); }
+      const items = parseDelimitedText(txt, deck, defLv);
+      if (!items.length) showToast("File không đúng định dạng cột Từ / Nghĩa.");
+      else { addWordsToStore(items, false); closeModal("importModal"); }
     }
   } catch (err) {
     showToast("Lỗi đọc file! Với file Excel phức tạp, bạn hãy Lưu thành .CSV hoặc Copy-Paste nhé.");
@@ -2582,6 +3721,7 @@ async function parseXlsxOffline(buffer) {
    9. SETTINGS, NOTES, BACKUP & UTILITIES
    ============================================================================ */
 function openModal(id) {
+  if (id === "importModal" || id === "noteModal") refreshTopicDatalist();
   if (id === "settingsModal") {
     document.getElementById("setRollover").value = state.settings.rolloverHour;
     document.getElementById("setReviewCap").value = state.settings.reviewCap;
@@ -2645,7 +3785,11 @@ function openNoteModal(wordId) {
   const w = state.words.find(x => x.id === wordId);
   if (!w) return;
   document.getElementById("noteWordId").value = w.id;
-  document.getElementById("noteModalTitle").textContent = `✏️ Mẹo nhớ cho "${w.word}"`;
+  document.getElementById("noteModalTitle").textContent = `✏️ Sửa "${w.word}"`;
+  document.getElementById("editLevel").value = w.level || "";
+  document.getElementById("editTopic").value = w.topic || "";
+  document.getElementById("editPos").value = w.pos || "";
+  document.getElementById("editMeaning").value = w.meaning || "";
   document.getElementById("noteInput").value = w.note || "";
   openModal("noteModal");
 }
@@ -2654,10 +3798,18 @@ function saveWordNote() {
   const id = document.getElementById("noteWordId").value;
   const w = state.words.find(x => x.id === id);
   if (w) {
+    const newMeaning = document.getElementById("editMeaning").value.trim();
+    if (!newMeaning) return showToast("Nghĩa tiếng Việt không được để trống!");
+    w.level = normLevel(document.getElementById("editLevel").value);
+    const tp = document.getElementById("editTopic").value.trim() || "Chung";
+    w.topic = tp;
+    w.deck = tp;
+    w.pos = document.getElementById("editPos").value.trim();
+    w.meaning = newMeaning;
     w.note = document.getElementById("noteInput").value.trim();
     saveState();
     renderCurrentTab();
-    showToast("Đã lưu mẹo nhớ!");
+    showToast("Đã cập nhật từ vựng!");
   }
   closeModal("noteModal");
 }
@@ -2677,7 +3829,9 @@ function deleteAllWords() {
   state.words = [];
   state.dailyWordIdsByDate = {};
   vocabSearch = "";
-  vocabFilterDeck = "ALL";
+  vocabFilterLevel = "ALL";
+  vocabFilterTopic = "ALL";
+  expandedTopics.clear();
   saveState();
   renderCurrentTab();
   showToast(`Đã xóa ${n} từ.`);
@@ -2699,7 +3853,13 @@ async function importBackup(e) {
   try {
     const parsed = JSON.parse(await file.text());
     if (!Array.isArray(parsed.words)) throw new Error("Invalid");
-    state = { ...defaultState(), ...parsed, settings: { ...defaultState().settings, ...(parsed.settings || {}) } };
+    state = {
+      ...defaultState(),
+      ...parsed,
+      seededA1B1v1: true,
+      words: parsed.words.map((w, i) => normalizeWord(w, i)),
+      settings: { ...defaultState().settings, ...(parsed.settings || {}) }
+    };
     saveState();
     renderCurrentTab();
     closeModal("settingsModal");
