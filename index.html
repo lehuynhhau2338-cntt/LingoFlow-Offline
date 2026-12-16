@@ -1416,7 +1416,10 @@ function renderVocabTab() {
         <h2 style="font-size:20px;font-weight:900">Kho Từ Vựng (${state.words.length} từ)</h2>
         <div style="font-size:13px;color:var(--text-sub)">Nạp từ file Excel (.xlsx), CSV, TXT hoặc thêm tay hoàn toàn offline</div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="openModal('importModal')">+ Thêm / Nạp file từ</button>
+      <div class="flex-row" style="gap:8px;flex-wrap:wrap">
+        ${state.words.length ? `<button class="btn btn-danger btn-sm" onclick="deleteAllWords()">🗑️ Xóa tất cả</button>` : ""}
+        <button class="btn btn-primary btn-sm" onclick="openModal('importModal')">+ Thêm / Nạp file từ</button>
+      </div>
     </div>
 
     <div class="toolbar">
@@ -2665,6 +2668,19 @@ function deleteWord(id) {
   saveState();
   renderCurrentTab();
   showToast("Đã xóa từ.");
+}
+
+function deleteAllWords() {
+  const n = state.words.length;
+  if (!n) return;
+  if (!confirm(`Xóa TẤT CẢ ${n} từ trong kho? Hành động này không thể hoàn tác.\n(Nên vào Thống kê → Sao lưu trước nếu cần.)`)) return;
+  state.words = [];
+  state.dailyWordIdsByDate = {};
+  vocabSearch = "";
+  vocabFilterDeck = "ALL";
+  saveState();
+  renderCurrentTab();
+  showToast(`Đã xóa ${n} từ.`);
 }
 
 function exportBackup() {
