@@ -126,7 +126,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 
 /* Main Content */
-.main-wrap { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-height: 100vh; }
+.main-wrap { flex: 1; min-width: 0; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-height: 100vh; }
 .topbar {
   height: var(--header-h);
   background: var(--bg-elev);
@@ -500,6 +500,28 @@ button { cursor: pointer; border: none; background: none; }
   .prompt-main { font-size: 23px; }
   .hide-mobile { display: none !important; }
   .choice-key { display: none; }
+  /* Topbar gọn trên điện thoại để không tràn ngang */
+  .topbar { gap: 6px; }
+  .topbar-left { flex-shrink: 0; }
+  .topbar-right { gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topbar-right::-webkit-scrollbar { display: none; }
+  .topbar-right > * { flex-shrink: 0; }
+  .pill { padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  #simDayLabel { display: none; }
+  .stage-card { padding: 14px; gap: 10px; }
+  .hero-banner > div:first-child { min-width: 0 !important; flex: 1 1 100% !important; }
+  .section-title { flex-wrap: wrap; gap: 6px; }
+}
+@media (max-width: 400px) {
+  .topbar { padding: 0 8px; }
+  .pill { padding: 4px 7px; font-size: 11px; }
+  .icon-btn { width: 30px; height: 30px; }
+  #btnSpeed { padding: 0 5px !important; }
+  .stage-card { flex-wrap: wrap; }
+  .stage-info { flex: 1 1 calc(100% - 54px); }
+  .stage-card > .btn { margin-left: 54px; }
 }
 </style>
 </head>
